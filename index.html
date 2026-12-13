@@ -1,570 +1,711 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Majestic Upgrade</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-:root {
-  --bg:#080b14;
-  --panel:#101522;
-  --text:#eef1fa;
-  --muted:#7e899f;
-  --purple:#a34cff;
-  --pink:#ed3bba;
-  --green:#57d69a;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:radial-gradient(ellipse at 68% 15%,#182039,transparent 35%),var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  font-size:13px;
+ margin:0;background:#080913;color:#e8e9f2;
+ font-family:Inter,Arial,sans-serif;font-size:11px;
+ overflow-x:hidden;
 }
-button,input,select{font:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{
-  width:218px;background:#090d17;
-  border-right:1px solid #1c2435;
-  padding:25px 14px;display:flex;
-  flex-direction:column;flex-shrink:0;
+button,input,select{font-family:inherit}
+button{cursor:pointer;color:inherit}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 5% 23%,#78103955,transparent 35%),
+ radial-gradient(ellipse at 90% 60%,#123c6855,transparent 45%),
+ linear-gradient(110deg,#090811,#0b0d1a 65%,#07101b);
+}
+.page{
+ width:900px;margin:20px auto 50px;
+ position:relative;
+}
+.top{
+ height:91px;border:1px solid #252536;
+ border-radius:12px;background:#11121feF;
+ display:flex;flex-direction:column;
+ justify-content:center;padding:12px 17px;
+ box-shadow:0 10px 40px #0005;
+}
+.nav{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;
+}
+.nav-left,.nav-right{display:flex;align-items:center;gap:7px}
+.nav button{
+ border:1px solid #27283a;background:#171827;
+ border-radius:18px;padding:8px 11px;
+ color:#aeb0c3;font-size:9px;
+}
+.nav button.active{
+ color:white;background:#312044;border-color:#7841a2;
 }
 .brand{
-  display:flex;align-items:center;gap:11px;
-  font-size:15px;font-weight:900;
-  letter-spacing:1.4px;margin:0 7px 42px;
+ font-size:15px;font-weight:900;color:#d76bff;
+ margin-right:5px;
 }
-.brand small{
-  display:block;color:#9e58ee;
-  font-size:9px;letter-spacing:3px;margin-top:3px;
+.phoenix{
+ color:#66d7a2!important;
 }
-.logo{
-  width:35px;height:35px;border-radius:11px;
-  background:linear-gradient(140deg,#e83cb9,#773cff);
-  display:grid;place-items:center;font-size:22px;
+.profile-row{
+ display:flex;justify-content:center;gap:8px;
+ margin-top:10px;
 }
-.side-label{
-  font-size:9px;font-weight:800;
-  letter-spacing:1.8px;color:#59647c;
-  margin:0 9px 12px;
+.profile-box{
+ background:#111322;border:1px solid #27283a;
+ border-radius:8px;padding:7px 13px;
+ min-width:105px;
 }
-.side-link{
-  height:42px;padding:0 12px;
-  display:flex;align-items:center;gap:12px;
-  color:#8f9ab0;text-decoration:none;
-  border-radius:9px;margin-bottom:5px;
-  font-weight:600;
+.profile-box small{
+ display:block;color:#777d95;font-size:8px;
 }
-.side-link.active{
-  color:white;
-  background:linear-gradient(90deg,#853ee52b,#a34cff0c);
-  border:1px solid #9a4df044;
+.profile-box b{font-size:11px}
+.pink{color:#f35ba9!important}
+.green{color:#5ce2a4!important}
+
+/* Основная область */
+.content{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:12px;margin-top:12px;
 }
-.categories{margin-top:30px}
-.dot{width:7px;height:7px;border-radius:50%}
-.sidebar-bottom{
-  margin-top:auto;border:1px solid #252e40;
-  border-radius:10px;padding:13px;color:#9ba7bd;
-  font-size:10px;
+.upgrade{
+ height:273px;
+ border:1px solid #292a3e;border-radius:13px;
+ background:linear-gradient(120deg,#121421,#0c1020);
+ padding:12px;
+ display:grid;
+ grid-template-columns:1fr 205px 1fr;
+ gap:12px;
+ box-shadow:0 15px 40px #0004;
 }
-.main{flex:1;min-width:0;padding:0 30px 20px}
-.topbar{
-  height:76px;border-bottom:1px solid #1d2637;
-  display:flex;align-items:center;justify-content:space-between;
+.slot-area{min-width:0}
+.label{
+ color:#a8a9ba;font-weight:800;
+ font-size:9px;letter-spacing:.6px;
+ margin-bottom:9px;
 }
-.crumb{color:#a0abc0}
-.crumb span{color:#b56aff;font-size:18px;margin-right:8px}
-.top-actions{display:flex;align-items:center;gap:24px}
-.online{font-size:11px;color:#8e9bb1}
-.profile{display:flex;align-items:center;gap:9px}
-.avatar{
-  width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(135deg,#a44bff,#e33fae);
-  display:grid;place-items:center;font-weight:900;
-}
-.profile small{display:block;color:#77839a;font-size:10px}
-.welcome{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:27px 0 22px;
-}
-.eyebrow{color:#a65aff;font-size:9px;font-weight:900;letter-spacing:2px}
-h1{font-size:24px;margin:8px 0 5px}
-.welcome p{color:#7f8ba2;font-size:12px}
-.demo{
-  border:1px solid #2c604d;background:#12312666;
-  color:#74e0ae;padding:9px 13px;border-radius:8px;
-  font-size:9px;font-weight:800;
-}
-.layout{
-  display:grid;grid-template-columns:minmax(0,1fr) 280px;
-  gap:16px;
-}
-.panel{
-  background:linear-gradient(145deg,#121a2a,#0d1320);
-  border:1px solid #252e42;border-radius:12px;
-  box-shadow:0 12px 35px #0002;
-}
-.upgrade{padding:19px 21px}
-.heading{
-  display:flex;justify-content:space-between;
-  border-bottom:1px solid #202a3d;padding-bottom:15px;
-  font-size:11px;font-weight:800;letter-spacing:1px;
-}
-.heading small{color:#6e7b94;font-size:8px}
-.workspace{
-  display:grid;grid-template-columns:1fr 180px 1fr;
-  gap:14px;align-items:center;padding:23px 0 20px;
-}
-.field{
-  font-size:9px;color:#8490a8;font-weight:800;
-  letter-spacing:1.4px;margin-bottom:10px;
+.dot{
+ display:inline-block;width:5px;height:5px;
+ border-radius:50%;background:#c64cff;
+ margin-right:5px;
 }
 .slot{
-  position:relative;width:100%;height:104px;
-  text-align:left;border:1px solid #33314d;
-  border-radius:9px;
-  background:radial-gradient(ellipse at 70% 50%,#53317a55,transparent 55%),#111827;
-  color:white;padding:12px;overflow:hidden;
+ height:143px;border:1px solid #35364b;
+ border-radius:12px;background:#0d101d;
+ display:flex;align-items:center;
+ justify-content:center;position:relative;
+ overflow:hidden;
 }
-.target{
-  background:radial-gradient(ellipse at 70% 50%,#8d632e55,transparent 55%),#111827;
-  border-color:#745c3866;
+.slot.target{
+ border-color:#766342;
+ background:radial-gradient(ellipse at center,#383021,#10121d 75%);
 }
-.slot-copy{position:absolute;bottom:12px;left:12px;z-index:2}
-.slot-copy b{display:block;font-size:11px}
-.slot-copy small{display:block;color:#8a96ad;font-size:9px;margin-top:5px}
-.art{
-  position:absolute;right:25px;top:7px;
-  font-size:51px;opacity:.65;color:#c39bff;
+.empty-icon{font-size:22px;color:#7e8298}
+.empty-text{
+ position:absolute;top:66px;
+ text-align:center;color:#8e91a4;
+ font-size:9px;line-height:1.7;
 }
-.value{
-  display:flex;justify-content:space-between;
-  color:#77839a;font-size:9px;margin-top:10px;
+.slot-item{
+ display:none;flex-direction:column;
+ align-items:center;justify-content:center;
+ height:100%;width:100%;
 }
-.value b{color:#dce2f0}
-.chance-area{text-align:center}
+.slot-item .picture{font-size:60px}
+.slot-item b{font-size:10px;margin-top:8px}
+.slot-item small{color:#c0a76c;margin-top:5px}
+.slot-price{
+ display:flex;justify-content:space-between;
+ padding:8px 5px;color:#85889c;font-size:9px;
+}
+.slot-price b{color:#f2f2f7}
+.slider-area{margin-top:5px}
+.slider-info{
+ display:flex;justify-content:space-between;
+ color:#85889d;font-size:9px;margin-bottom:8px;
+}
+input[type=range]{
+ width:100%;accent-color:#e23fc3;
+ height:4px;
+}
+.multis{display:flex;gap:5px;margin-top:9px}
+.multis button{
+ flex:1;border:1px solid #303146;
+ border-radius:15px;background:#191b2b;
+ color:#b0b0c1;padding:6px 2px;font-size:8px;
+}
+.multis button.active{
+ border-color:#d94cc7;background:#48214b;color:white;
+}
+.center{
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ position:relative;
+}
 .ring{
-  width:145px;height:145px;margin:auto;
-  border-radius:50%;display:grid;place-items:center;
-  background:conic-gradient(#c54cff 0 25%,#263148 25% 100%);
-  position:relative;
-  box-shadow:0 0 35px #a34cff1a;
+ width:155px;height:155px;border-radius:50%;
+ background:conic-gradient(#e33fcb 0deg 250deg,#29283c 250deg 360deg);
+ display:grid;place-items:center;
+ position:relative;
+ box-shadow:0 0 25px #c333cb35;
 }
 .ring:before{
-  content:"";position:absolute;inset:8px;
-  border-radius:50%;background:#111827;
-  border:1px solid #2a3449;
+ content:"";position:absolute;inset:10px;
+ border-radius:50%;background:#151322;
+ border:1px solid #383047;
 }
-.ring div{position:relative;display:flex;flex-direction:column;align-items:center}
-.ring small{font-size:8px;color:#8995ad;letter-spacing:1.5px}
-.ring strong{font-size:25px;margin:4px 0}
-.ring span{font-size:8px;color:#bd72ff;letter-spacing:1px}
-.multiplier{margin-top:8px;color:#d9b2ff}
-.caption{font-size:8px;color:#67748d;margin-top:4px}
-.range-section{border-top:1px solid #202a3d;padding-top:16px}
-.range-top{display:flex;justify-content:space-between;color:#8793aa;font-size:9px}
-.range-top b{color:#c38aff}
-input[type=range]{width:100%;accent-color:#b04cff;margin:15px 0}
-.range-ends{display:flex;justify-content:space-between;color:#637089;font-size:8px}
-.quick{display:flex;gap:7px;margin-top:14px}
-.quick button{
-  flex:1;border:1px solid #2a344a;
-  background:#151d2d;color:#9aa6bb;
-  border-radius:6px;padding:8px;
+.ring-content{
+ position:relative;text-align:center;
 }
-.quick button.active{border-color:#9c4ce8;color:#e3c4ff}
-.notice{
-  margin-top:17px;background:#171d30;
-  border:1px solid #30304c;border-radius:8px;
-  padding:11px;color:#ba8bff;
+.ring-content small{
+ color:#e36b8c;font-size:8px;
 }
-.notice b{display:block;color:#d9c0ff;font-size:10px}
-.notice small{display:block;color:#8994aa;font-size:9px;margin-top:4px}
-.preview{
-  width:100%;margin-top:13px;border:0;
-  border-radius:8px;padding:13px;
-  background:linear-gradient(100deg,#873ee5,#bd42bd);
-  color:white;font-size:10px;font-weight:900;
-  letter-spacing:1px;cursor:pointer;
+.ring-content strong{
+ display:block;font-size:27px;
+ color:#fa668c;letter-spacing:-1px;
 }
-.result{text-align:center;color:#8e9ab0;font-size:10px;padding-top:10px}
-.right{display:flex;flex-direction:column;gap:15px}
-.stats,.activity{padding:17px}
-.card-title{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#aab5c9}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;margin-top:20px}
-.stat-grid small{display:block;color:#74819b;font-size:8px;margin-bottom:6px}
-.stat-grid b{font-size:13px}
-.green{color:#64dca5}
-.activity-row{display:flex;align-items:center;gap:9px;margin-top:15px}
-.mini{
-  width:27px;height:27px;border-radius:8px;
-  display:grid;place-items:center;background:#493c77;
+.ring-content strong span{font-size:12px}
+.ring-content em{
+ display:block;background:#57233d;
+ border-radius:12px;padding:4px 9px;
+ color:#ffb1d1;font-style:normal;font-size:8px;
+ margin-top:5px;
 }
-.activity-row span:nth-child(2){flex:1}
-.activity-row b{display:block;font-size:9px}
-.activity-row small{display:block;color:#77839a;font-size:8px;margin-top:3px}
-.activity-row strong{font-size:9px;color:#a8b4c9}
-.inventory-layout{
-  display:grid;grid-template-columns:290px minmax(0,1fr);
-  gap:16px;margin-top:17px;
+.upgrade-button{
+ width:100%;margin-top:13px;
+ background:#202135;border:1px solid #303149;
+ border-radius:10px;padding:12px;
+ color:#888ba4;font-size:10px;
+ font-weight:900;letter-spacing:1px;
 }
-.inventory-panel,.catalog-panel{padding:17px}
-.section-head{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:15px;
+.center-info{
+ color:#8c8da0;font-size:8px;
+ margin-top:8px;text-align:center;
 }
-.section-head h2{font-size:14px;margin:0 0 5px}
-.section-head small{color:#77839a;font-size:9px}
-.items{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item,.catalog-item{
-  background:#111a2a;border:1px solid #283249;
-  border-radius:8px;color:#e9edf7;
-  text-align:left;padding:9px;min-width:0;cursor:pointer;
+
+/* Нижняя часть */
+.bottom{
+ display:grid;
+ grid-template-columns:1fr 1.15fr;
+ gap:12px;
 }
-.item.selected,.catalog-item.selected{border-color:#9650df;background:#241a35}
-.item-art{
-  height:65px;display:grid;place-items:center;
-  font-size:39px;color:#c39bff;
-  background:radial-gradient(ellipse,#633c8844,transparent 65%);
+.panel{
+ background:#0d101b;
+ border:1px solid #292b3d;
+ border-radius:13px;
+ padding:12px;
+ min-width:0;
+ min-height:400px;
 }
-.item b,.catalog-item b{
-  display:block;font-size:9px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.panel-head{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ margin-bottom:12px;
 }
-.item small,.catalog-item small{
-  display:block;color:#91a0b7;font-size:9px;margin-top:5px;
+.panel-head b{font-size:10px;font-weight:900}
+.panel-head small{color:#81849a;font-size:8px}
+.blue-button{
+ background:#378ee9;border:0;border-radius:20px;
+ padding:7px 12px;color:white;font-size:9px;
 }
-.catalog-tools{display:flex;gap:7px}
-.catalog-tools input,.catalog-tools select{
-  background:#0d1421;border:1px solid #2b354b;
-  border-radius:6px;color:#aeb9cd;padding:8px;font-size:9px;
-  max-width:145px;
+.tabs{display:flex;gap:5px}
+.tabs button{
+ background:#171927;border:1px solid #292b40;
+ border-radius:15px;padding:7px 10px;
+ color:#9da0b4;font-size:8px;
 }
-.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.catalog-item{position:relative}
-.catalog-item em{
-  position:absolute;right:8px;top:8px;
-  font-style:normal;font-size:7px;color:#bd8bff;
+.tabs button.active{
+ background:#343046;color:white;
 }
-footer{display:flex;justify-content:space-between;color:#515e75;font-size:8px;letter-spacing:1px;padding-top:20px}
-@media(max-width:1050px){
-  .sidebar{width:180px}
-  .layout{grid-template-columns:1fr}
-  .right{display:grid;grid-template-columns:1fr 1fr}
-  .inventory-layout{grid-template-columns:1fr}
+.filters{
+ display:flex;gap:5px;margin:10px 0;
 }
-@media(max-width:700px){
-  .sidebar{display:none}
-  .main{padding:0 14px 20px}
-  .workspace{grid-template-columns:1fr}
-  .chance-area{order:3}
-  .right{grid-template-columns:1fr}
-  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .section-head{align-items:flex-start;gap:10px;flex-direction:column}
-  footer{flex-direction:column;gap:10px}
+.filters input,.filters select{
+ min-width:0;width:100%;
+ background:#111421;border:1px solid #292b3c;
+ border-radius:8px;padding:8px;
+ color:#b7b9c9;font-size:9px;
+}
+.inventory-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+.product-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:7px;
+}
+.product{
+ border:1px solid #282b3c;
+ background:#111522;border-radius:9px;
+ overflow:hidden;min-width:0;
+ position:relative;text-align:left;
+ padding:0;
+}
+.product.selected{border-color:#b14bd5}
+.product-image{
+ height:90px;display:grid;place-items:center;
+ background:radial-gradient(ellipse,#36364a,#111522 72%);
+ font-size:43px;
+}
+.product-image.gold{background:radial-gradient(ellipse,#55452b,#111522 75%)}
+.product-image.blue{background:radial-gradient(ellipse,#254461,#111522 75%)}
+.product-image.white{background:radial-gradient(ellipse,#464a52,#111522 75%)}
+.product-info{padding:7px}
+.product-info b{
+ display:block;font-size:9px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.product-info small{
+ display:block;color:#b8bac8;
+ font-size:9px;margin-top:5px;
+}
+.tag{
+ position:absolute;top:6px;left:6px;
+ background:#59452b;color:#f2d18a;
+ border:1px solid #8a6c38;
+ border-radius:10px;padding:3px 6px;
+ font-size:7px;
+}
+.inventory-grid .product-image{height:105px}
+.inventory-grid .product-info{padding:8px}
+.inventory-grid .product-info b{font-size:9px}
+.catalog-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:12px;
+ color:#888ca1;font-size:8px;
+}
+
+/* История слева */
+.history{
+ position:absolute;
+ right:calc(100% + 9px);
+ top:115px;width:62px;
+ display:flex;flex-direction:column;gap:6px;
+}
+.history-card{
+ height:78px;border:1px solid #503143;
+ background:linear-gradient(130deg,#281725,#11121e);
+ border-radius:9px;text-align:center;
+ padding:5px 2px;color:#ef769e;
+}
+.history-card.success{
+ color:#62e2a8;border-color:#285b4c;
+ background:linear-gradient(130deg,#16352d,#11121e);
+}
+.history-card .mini-art{font-size:24px;margin:4px 0}
+.history-card small{font-size:7px;display:block}
+.history-card b{font-size:8px}
+
+/* Реклама */
+.ad{
+ position:absolute;right:calc(100% - 37px);
+ top:75px;width:390px;height:122px;
+ z-index:5;
+ background:linear-gradient(110deg,#450b25,#c60051 45%,#390b27);
+ border:2px solid #e72b76;
+ border-radius:8px;
+ box-shadow:0 0 35px #e6006435;
+ text-align:center;
+ padding:15px;
+}
+.ad:before{
+ content:"Majestic";
+ position:absolute;top:-35px;left:90px;
+ font-weight:900;font-size:27px;
+ font-style:italic;color:white;
+ text-shadow:0 2px 6px #000;
+}
+.ad small{font-size:21px;letter-spacing:3px}
+.ad b{display:block;font-size:34px;margin-top:5px;font-style:italic}
+
+/* Победители */
+.winners{
+ position:absolute;left:calc(100% + 10px);
+ top:108px;width:220px;
+ border:1px solid #54336e;
+ border-radius:11px;background:#111321;
+ padding:8px;z-index:4;
+ box-shadow:0 10px 35px #0006;
+}
+.winner-head{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ font-size:9px;font-weight:800;
+ margin-bottom:8px;
+}
+.winner-row{
+ height:27px;display:flex;align-items:center;
+ justify-content:space-between;
+ background:#1b1d2c;border-radius:6px;
+ margin-bottom:4px;padding:0 7px;
+ color:#aaaec0;font-size:8px;
+}
+.winner-row b{color:#ed9b67}
+
+/* footer */
+.footer{
+ margin-top:12px;color:#555b70;
+ font-size:8px;text-align:center;
+}
+
+/* Responsive */
+@media(max-width:1250px){
+ .page{margin-left:90px;margin-right:90px}
+ .ad{display:none}
+ .history{right:calc(100% + 5px)}
+ .winners{display:none}
+}
+@media(max-width:1000px){
+ .page{width:95%;margin:12px auto}
+ .history{display:none}
+ .upgrade{grid-template-columns:1fr 170px 1fr}
+ .bottom{grid-template-columns:1fr 1.1fr}
+}
+@media(max-width:650px){
+ .page{width:96%}
+ .top{height:auto}
+ .nav{flex-wrap:wrap}
+ .nav-left{flex-wrap:wrap}
+ .nav-right{display:none}
+ .profile-row{justify-content:flex-start;overflow:hidden}
+ .upgrade{height:auto;grid-template-columns:1fr}
+ .center{order:3;padding:10px}
+ .slot{height:115px}
+ .bottom{grid-template-columns:1fr}
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ .inventory-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-<body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="logo">M</div><div>MAJESTIC<small>UPGRADE</small></div></div>
-  <div class="side-label">МЕНЮ</div>
-  <a class="side-link active" href="#">◈ Апгрейд</a>
-  <a class="side-link" href="#">▦ Инвентарь</a>
-  <a class="side-link" href="#">♜ Магазин</a>
-  <a class="side-link" href="#">⌁ История</a>
-  <div class="side-label categories">КАТЕГОРИИ</div>
-  <a class="side-link" href="#">🟣 Все предметы</a>
-  <a class="side-link" href="#">🔵 Одежда</a>
-  <a class="side-link" href="#">🟢 Аксессуары</a>
-  <a class="side-link" href="#">🟠 Транспорт</a>
-  <div class="sidebar-bottom">● DEMO MODE<br><small>Демонстрационный интерфейс</small></div>
-</aside>
 
-<main class="main">
-<header class="topbar">
-  <div class="crumb"><span>✦</span> Главная　/　Апгрейд</div>
-  <div class="top-actions">
-    <div class="online">● 1 284 онлайн</div>
-    <div class="profile">
-      <div class="avatar">U</div>
-      <div><b>UNIT</b><small>7 дней</small></div>
-    </div>
+<body>
+<div class="page">
+
+<!-- ШАПКА -->
+<header class="top">
+ <div class="nav">
+  <div class="nav-left">
+   <span class="brand">✦</span>
+   <button class="active">✦</button>
+   <button>◈ Twitch</button>
+   <button>⚒ Ракетки</button>
+   <button>♙ Кейсы</button>
+   <button>♧ Ballas</button>
+   <button class="phoenix">● PHOENIX</button>
   </div>
+  <div class="nav-right">
+   <button>⚡ Быстро</button>
+   <button>0 $</button>
+   <button>▣</button>
+   <button>⚙</button>
+   <button>↻ Сбросить</button>
+  </div>
+ </div>
+ <div class="profile-row">
+  <div class="profile-box"><small>ПРОМОКОД</small><b>UNIT ▣</b></div>
+  <div class="profile-box"><small>Majestic Premium</small><b>7 дней</b></div>
+  <div class="profile-box"><small>Игровые деньги</small><b class="green">50 000 $</b></div>
+ </div>
 </header>
 
-<section class="welcome">
-  <div>
-    <div class="eyebrow">MAJESTIC PROJECT</div>
-    <h1>Апгрейд предметов</h1>
-    <p>Выбери предмет и посмотри расчёт шанса улучшения.</p>
-  </div>
-  <div class="demo">● ДЕМО-РЕЖИМ</div>
-</section>
-
-<section class="layout">
-<div class="upgrade panel">
-  <div class="heading">✧ АПГРЕЙД　<small>КАЛЬКУЛЯТОР ШАНСА</small><span>?</span></div>
-
-  <div class="workspace">
-    <div>
-      <div class="field">ВАШ ПРЕДМЕТ</div>
-      <button class="slot">
-        <span class="slot-copy"><b id="sourceName">Спортивный костюм</b><small id="sourcePrice">Стоимость: 180 000 $</small></span>
-        <span class="art">♟</span>
-      </button>
-      <div class="value"><span>Стоимость предмета</span><b id="sourceValue">180 000 $</b></div>
-    </div>
-
-    <div class="chance-area">
-      <div class="ring" id="ring">
-        <div><small>ШАНС</small><strong id="chance">25.00%</strong><span>РАСЧЁТ</span></div>
-      </div>
-      <div class="multiplier">× <b id="multiplier">4.0</b></div>
-      <div class="caption">Расчётная вероятность</div>
-    </div>
-
-    <div>
-      <div class="field">ЖЕЛАЕМЫЙ ПРЕДМЕТ</div>
-      <button class="slot target">
-        <span class="slot-copy"><b id="targetName">Золотая цепь</b><small id="targetPrice">Стоимость: 720 000 $</small></span>
-        <span class="art" style="color:#f4c66b">♢</span>
-      </button>
-      <div class="value"><span>Стоимость предмета</span><b id="targetValue">720 000 $</b></div>
-    </div>
-  </div>
-
-  <div class="range-section">
-    <div class="range-top"><span>МНОЖИТЕЛЬ</span><b id="rangeValue">4.0x</b></div>
-    <input id="range" type="range" min="1.5" max="10" step=".5" value="4">
-    <div class="range-ends"><span>1.5x</span><span>10x</span></div>
-    <div class="quick">
-      <button data-value="2">x2</button>
-      <button data-value="3">x3</button>
-      <button class="active" data-value="4">x4</button>
-      <button data-value="5">x5</button>
-      <button data-value="10">x10</button>
-    </div>
-  </div>
-
-  <div class="notice">
-    <b>ⓘ Только демонстрация</b>
-    <small>Здесь нет ставок, платежей или случайного розыгрыша. Шанс показан как математический расчёт.</small>
-  </div>
-  <button class="preview" id="preview">ПРЕДПРОСМОТР РАСЧЁТА　↗</button>
-  <div class="result" id="result">Выбери предметы, чтобы увидеть расчёт.</div>
+<!-- РЕКЛАМА -->
+<div class="ad">
+ <small>ПОЛУЧИ БОНУС</small>
+ <b>♛ PREMIUM</b>
 </div>
 
-<aside class="right">
-  <div class="stats panel">
-    <div class="card-title">ВАША СТАТИСТИКА</div>
-    <div class="stat-grid">
-      <div><small>ПРОФИЛЬ</small><b>UNIT</b></div>
-      <div><small>УРОВЕНЬ</small><b>7 LVL</b></div>
-      <div><small>ДЕМО-БАЛАНС</small><b class="green">50 000 $</b></div>
-    </div>
-  </div>
-  <div class="activity panel">
-    <div class="card-title">АКТИВНОСТЬ　<span class="green">● LIVE</span></div>
-    <div class="activity-row"><span class="mini">K</span><span><b>kratos09090</b><small>Выбрал предмет</small></span><strong>+720k</strong></div>
-    <div class="activity-row"><span class="mini">M</span><span><b>hellpack19</b><small>Открыл каталог</small></span><strong>+180k</strong></div>
-    <div class="activity-row"><span class="mini">D</span><span><b>d3m1kch</b><small>Посмотрел расчёт</small></span><strong>+95k</strong></div>
-  </div>
+<!-- ИСТОРИЯ -->
+<aside class="history">
+ <div class="history-card"><small>× НЕУДАЧА</small><div class="mini-art">🎭</div><b>-537 тыс. $</b></div>
+ <div class="history-card success"><small>✓ УСПЕХ</small><div class="mini-art">👤</div><b>+1.1 млн $</b></div>
+ <div class="history-card"><small>× НЕУДАЧА</small><div class="mini-art">👕</div><b>-537 тыс. $</b></div>
+ <div class="history-card success"><small>✓ УСПЕХ</small><div class="mini-art">💎</div><b>+1.1 млн $</b></div>
+ <div class="history-card"><small>× НЕУДАЧА</small><div class="mini-art">⌚</div><b>-396 тыс. $</b></div>
+ <div class="history-card"><small>× НЕУДАЧА</small><div class="mini-art">🎧</div><b>-3.3 млн $</b></div>
+ <div class="history-card"><small>× НЕУДАЧА</small><div class="mini-art">🧥</div><b>-2.7 млн $</b></div>
 </aside>
+
+<!-- ПОБЕДИТЕЛИ -->
+<aside class="winners">
+ <div class="winner-head">
+  <span>🌈 5 победителей</span><span>— ×</span>
+ </div>
+ <div class="winner-row"><span>21:51:21　greefly321</span><b>500 ₽</b></div>
+ <div class="winner-row"><span>21:52:43　greefly321</span><b>49 ₽</b></div>
+ <div class="winner-row"><span>21:54:51　greefly321</span><b>20 ₽</b></div>
+ <div class="winner-row"><span>21:55:21　greefly321</span><b>35 ₽</b></div>
+ <div class="winner-row"><span>21:56:12　realldr</span><b>50 ₽</b></div>
+</aside>
+
+<main class="content">
+
+<!-- АПГРЕЙД -->
+<section class="upgrade">
+
+ <div class="slot-area">
+  <div class="label">● ВАШ ПРЕДМЕТ</div>
+  <div class="slot" id="sourceSlot">
+   <div class="empty-icon">⬡</div>
+   <div class="empty-text">Выбери свой предмет<br>из инвентаря ниже</div>
+   <div class="slot-item" id="sourceDisplay">
+    <div class="picture" id="sourceArt">🎭</div>
+    <b id="sourceName"></b>
+    <small id="sourceCost"></small>
+   </div>
+  </div>
+  <div class="slot-price"><span>Лимит на ставку</span><b>0 $</b></div>
+  <div class="slider-area">
+   <div class="slider-info"><span>Деньги на ставку</span><b id="betValue">0 $</b></div>
+   <input type="range" min="0" max="1000000" value="0" id="bet">
+   <div class="multis">
+    <button data-bet="0">0</button>
+    <button data-bet="25">25%</button>
+    <button data-bet="50">50%</button>
+    <button data-bet="100">Весь баланс</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="center">
+  <div class="ring" id="ring">
+   <div class="ring-content">
+    <small>ВЫПАЛО</small>
+    <strong id="chance">69,51<span>%</span></strong>
+    <em id="chanceLabel">ШАНС 34,56%</em>
+   </div>
+  </div>
+  <button class="upgrade-button" id="upgradeButton">АПГРЕЙД</button>
+  <div class="center-info" id="centerInfo">Выбери предметы для расчёта</div>
+ </div>
+
+ <div class="slot-area">
+  <div class="label">● ЖЕЛАЕМЫЙ ПРЕДМЕТ</div>
+  <div class="slot target" id="targetSlot">
+   <div class="slot-item" id="targetDisplay" style="display:flex">
+    <div class="picture" id="targetArt">👕</div>
+    <b id="targetName">Чёрная футболка FUCK SWAG</b>
+    <small id="targetCost">1 899 999 $</small>
+   </div>
+  </div>
+  <div class="slot-price"><span>Желаемый предмет</span><b id="targetPrice">1 899 999 $</b></div>
+  <div class="slider-area">
+   <div class="slider-info"><span>Подобрать шанс</span><b id="chancePercent">35%</b></div>
+   <input type="range" min="1" max="100" value="35" id="chanceRange">
+   <div class="multis">
+    <button data-chance="15">x15</button>
+    <button data-chance="2">x2</button>
+    <button data-chance="5">x5</button>
+    <button data-chance="10">x10</button>
+    <button data-chance="1">X</button>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="inventory-layout">
-  <div class="inventory-panel panel">
-    <div class="section-head">
-      <div><h2>Инвентарь</h2><small>Выберите предмет для расчёта</small></div>
-      <span>2 ПРЕДМЕТА</span>
-    </div>
-    <div class="items">
-      <button class="item selected" data-name="Спортивный костюм" data-price="180000" data-art="♟">
-        <div class="item-art">♟</div><b>Спортивный костюм</b><small>180 000 $</small>
-      </button>
-      <button class="item" data-name="Золотые часы" data-price="95000" data-art="◷">
-        <div class="item-art">◷</div><b>Золотые часы</b><small>95 000 $</small>
-      </button>
-    </div>
-  </div>
+<!-- ИНВЕНТАРЬ И КАТАЛОГ -->
+<section class="bottom">
 
-  <div class="catalog-panel panel">
-    <div class="section-head">
-      <div><h2>Каталог предметов</h2><small>Предметы для сравнения стоимости</small></div>
-      <div class="catalog-tools">
-        <input id="search" placeholder="Поиск предмета...">
-        <select id="sort">
-          <option value="popular">Популярные</option>
-          <option value="asc">Сначала дешевле</option>
-          <option value="desc">Сначала дороже</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="catalog-grid" id="catalog">
-      <button class="catalog-item selected" data-name="Золотая цепь" data-price="720000" data-art="♢">
-        <div class="item-art" style="color:#f4c66b">♢</div><b>Золотая цепь</b><small>720 000 $</small><em>RARE</em>
-      </button>
-      <button class="catalog-item" data-name="Спортивный автомобиль" data-price="900000" data-art="🚘">
-        <div class="item-art">🚘</div><b>Спортивный автомобиль</b><small>900 000 $</small><em>EPIC</em>
-      </button>
-      <button class="catalog-item" data-name="Премиум куртка" data-price="540000" data-art="♜">
-        <div class="item-art">♜</div><b>Премиум куртка</b><small>540 000 $</small><em>RARE</em>
-      </button>
-      <button class="catalog-item" data-name="Золотые часы" data-price="360000" data-art="◷">
-        <div class="item-art" style="color:#e5c16e">◷</div><b>Золотые часы</b><small>360 000 $</small><em>RARE</em>
-      </button>
-      <button class="catalog-item" data-name="Спортивный байк" data-price="1250000" data-art="🏍">
-        <div class="item-art">🏍</div><b>Спортивный байк</b><small>1 250 000 $</small><em>EPIC</em>
-      </button>
-      <button class="catalog-item" data-name="Дизайнерская одежда" data-price="430000" data-art="♧">
-        <div class="item-art">♧</div><b>Дизайнерская одежда</b><small>430 000 $</small><em>RARE</em>
-      </button>
-    </div>
+ <div class="panel">
+  <div class="panel-head">
+   <div><b>◈ ИНВЕНТАРЬ</b> <small>2　· 4.1 млн $</small></div>
+   <button class="blue-button">🛒 Магазин</button>
   </div>
+  <div class="filters">
+   <input placeholder="⌕ Поиск предмета">
+   <select><option>Все категории</option></select>
+   <select><option>По умолчанию</option></select>
+  </div>
+  <div class="inventory-grid" id="inventory">
+   <button class="product" data-name="Плачущая маска" data-price="2062000" data-art="🎭">
+    <span class="tag">ХЭЛЛОУИН 25</span>
+    <div class="product-image">🎭</div>
+    <div class="product-info"><b>Плачущая маска</b><small>2 062 000 $</small></div>
+   </button>
+   <button class="product" data-name="Плачущая маска" data-price="2062000" data-art="🎭">
+    <span class="tag">ХЭЛЛОУИН 25</span>
+    <div class="product-image">🎭</div>
+    <div class="product-info"><b>Плачущая маска</b><small>2 062 000 $</small></div>
+   </button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <div class="tabs">
+    <button class="active">ДЛЯ АПГРЕЙДА　313</button>
+    <button>МАГАЗИН</button>
+   </div>
+   <div><small>От　 —　 До</small></div>
+  </div>
+  <div class="filters">
+   <input id="search" placeholder="⌕ Поиск предмета">
+   <select><option>Все</option></select>
+   <select><option>Все категории</option></select>
+   <select id="sort"><option value="desc">Дороже</option><option value="asc">Дешевле</option></select>
+  </div>
+  <div class="product-grid" id="catalog">
+   <button class="product" data-name="Molsheim Wistral" data-price="300000000" data-art="🏎">
+    <span class="tag">АВТО</span><div class="product-image blue">🏎️</div>
+    <div class="product-info"><b>Molsheim Wistral</b><small>300 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Сердце кабура Gucci" data-price="150000000" data-art="🎒">
+    <span class="tag">ЛЕТО 24</span><div class="product-image gold">🎒</div>
+    <div class="product-info"><b>Сердце кабура Gucci</b><small>150 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Белая пижамная футболка" data-price="148000000" data-art="👕">
+    <span class="tag">ЛЕТО 24</span><div class="product-image white">👕</div>
+    <div class="product-info"><b>Белая пижамная фут...</b><small>148 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Комплект одежды" data-price="140000000" data-art="🥽">
+    <span class="tag">ЛЕТО 24</span><div class="product-image">🥽</div>
+    <div class="product-info"><b>Комплект одежды #2...</b><small>140 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Блеск рожи дьявола" data-price="135000000" data-art="👹">
+    <span class="tag">ХЭЛЛОУИН 25</span><div class="product-image">👹</div>
+    <div class="product-info"><b>Блеск рожи дьявола...</b><small>135 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Ferruccio Tenzo" data-price="130000000" data-art="🏎">
+    <span class="tag">АВТО</span><div class="product-image blue">🏎️</div>
+    <div class="product-info"><b>Ferruccio Tenzo</b><small>130 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Кобура белая" data-price="120000000" data-art="🎧">
+    <span class="tag">ЗИМА 25</span><div class="product-image">🎧</div>
+    <div class="product-info"><b>Кобура белая Fire...</b><small>120 000 000 $</small></div>
+   </button>
+   <button class="product" data-name="Leslie Aliox" data-price="120000000" data-art="🚙">
+    <span class="tag">АВТО</span><div class="product-image blue">🚙</div>
+    <div class="product-info"><b>Leslie Aliox</b><small>120 000 000 $</small></div>
+   </button>
+  </div>
+  <div class="catalog-bottom">
+   <span>◯ Показывать свои без цены</span>
+   <span>1–30　　‹　1/11　›</span>
+  </div>
+ </div>
 </section>
 
-<footer>
-  <span>MAJESTIC UPGRADE</span>
-  <span>DEMO UI • НЕ ОФИЦИАЛЬНЫЙ СЕРВИС</span>
-</footer>
+<div class="footer">MAJESTIC UPGRADE · DEMO INTERFACE</div>
 </main>
 </div>
 
 <script>
-const $ = s => document.querySelector(s);
-const money = n => new Intl.NumberFormat('ru-RU').format(n)+' $';
+const $=s=>document.querySelector(s);
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' $';
 
-let sourcePrice=180000;
-let targetPrice=720000;
-let sourceName='Спортивный костюм';
-let targetName='Золотая цепь';
+let sourcePrice=0;
+let sourceName='';
+let targetPrice=1899999;
+let targetName='Чёрная футболка FUCK SWAG';
+let targetArt='👕';
 
-const range=$('#range');
-
-function updateChance(){
-  const mult=Number(range.value);
-  const chance=Math.min(100,100/mult);
-
-  $('#chance').textContent=chance.toFixed(2)+'%';
-  $('#multiplier').textContent=mult.toFixed(1);
-  $('#rangeValue').textContent=mult.toFixed(1)+'x';
-
-  $('#ring').style.background=
-    `conic-gradient(#c54cff 0 ${chance}%,#263148 ${chance}% 100%)`;
-
-  document.querySelectorAll('[data-value]').forEach(button=>{
-    button.classList.toggle('active',Number(button.dataset.value)===mult);
-  });
+function update(){
+ const chance=Number($('#chanceRange').value);
+ $('#chancePercent').textContent=chance+'%';
+ $('#chanceLabel').textContent='ШАНС '+chance.toFixed(2)+'%';
+ $('#ring').style.background=
+  `conic-gradient(#e33fcb 0 ${chance*3.6}deg,#29283c ${chance*3.6}deg 360deg)`;
+ $('#centerInfo').textContent=sourcePrice
+  ? 'Расчётная стоимость: '+money(targetPrice)
+  : 'Выбери свой предмет из инвентаря';
 }
 
-function setSource(name,price,art){
-  sourceName=name;
-  sourcePrice=Number(price);
+function selectSource(button){
+ document.querySelectorAll('#inventory .product').forEach(x=>x.classList.remove('selected'));
+ button.classList.add('selected');
 
-  $('#sourceName').textContent=name;
-  $('#sourcePrice').textContent='Стоимость: '+money(sourcePrice);
-  $('#sourceValue').textContent=money(sourcePrice);
+ sourceName=button.dataset.name;
+ sourcePrice=Number(button.dataset.price);
 
-  $('.slot .art').textContent=art;
-  $('#result').textContent='Предмет выбран. Нажми предпросмотр.';
+ $('#sourceDisplay').style.display='flex';
+ $('#sourceArt').textContent=button.dataset.art;
+ $('#sourceName').textContent=sourceName;
+ $('#sourceCost').textContent=money(sourcePrice);
+
+ $('#centerInfo').textContent='Выбран предмет: '+sourceName;
+ update();
 }
 
-function setTarget(name,price,art){
-  targetName=name;
-  targetPrice=Number(price);
+function selectTarget(button){
+ document.querySelectorAll('#catalog .product').forEach(x=>x.classList.remove('selected'));
+ button.classList.add('selected');
 
-  $('#targetName').textContent=name;
-  $('#targetPrice').textContent='Стоимость: '+money(targetPrice);
-  $('#targetValue').textContent=money(targetPrice);
+ targetName=button.dataset.name;
+ targetPrice=Number(button.dataset.price);
+ targetArt=button.dataset.art;
 
-  document.querySelectorAll('.catalog-item').forEach(button=>{
-    button.classList.toggle('selected',button.dataset.name===name);
-  });
+ $('#targetDisplay').style.display='flex';
+ $('#targetArt').textContent=targetArt;
+ $('#targetName').textContent=targetName;
+ $('#targetCost').textContent=money(targetPrice);
+ $('#targetPrice').textContent=money(targetPrice);
 
-  const suggested=Math.max(1.5,Math.min(10,
-    Math.round((targetPrice/sourcePrice)*2)/2
-  ));
-
-  range.value=suggested;
-  updateChance();
-
-  $('#result').textContent='Предмет выбран. Нажми предпросмотр.';
+ update();
 }
 
-range.addEventListener('input',updateChance);
-
-document.querySelectorAll('[data-value]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    range.value=button.dataset.value;
-    updateChance();
-  });
+document.querySelectorAll('#inventory .product').forEach(button=>{
+ button.addEventListener('click',()=>selectSource(button));
 });
 
-document.querySelectorAll('.item').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));
-    button.classList.add('selected');
-
-    setSource(
-      button.dataset.name,
-      button.dataset.price,
-      button.dataset.art
-    );
-  });
+document.querySelectorAll('#catalog .product').forEach(button=>{
+ button.addEventListener('click',()=>selectTarget(button));
 });
 
-document.querySelectorAll('.catalog-item').forEach(button=>{
-  button.addEventListener('click',()=>{
-    setTarget(
-      button.dataset.name,
-      button.dataset.price,
-      button.dataset.art
-    );
-  });
+$('#chanceRange').addEventListener('input',update);
+
+document.querySelectorAll('[data-chance]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  $('#chanceRange').value=button.dataset.chance;
+  update();
+ });
 });
 
-$('#preview').addEventListener('click',()=>{
-  const ratio=targetPrice/sourcePrice;
-  const chance=100/Number(range.value);
+$('#bet').addEventListener('input',()=>{
+ $('#betValue').textContent=money(Number($('#bet').value));
+});
 
-  $('#result').innerHTML=
-    `<b>${sourceName}</b> → <b>${targetName}</b><br>
-    Соотношение стоимости: ${ratio.toFixed(2)}x
-    · Расчётный шанс: ${chance.toFixed(2)}%`;
+document.querySelectorAll('[data-bet]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  $('#bet').value=1000000*Number(button.dataset.bet)/100;
+  $('#betValue').textContent=money(Number($('#bet').value));
+ });
 });
 
 $('#search').addEventListener('input',e=>{
-  const q=e.target.value.toLowerCase();
-
-  document.querySelectorAll('.catalog-item').forEach(button=>{
-    button.style.display=
-      button.dataset.name.toLowerCase().includes(q)?'':'none';
-  });
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('#catalog .product').forEach(button=>{
+  button.style.display=button.dataset.name.toLowerCase().includes(q)?'':'none';
+ });
 });
 
 $('#sort').addEventListener('change',e=>{
-  const grid=$('#catalog');
-  const items=[...grid.children];
-
-  items.sort((a,b)=>{
-    const x=Number(a.dataset.price);
-    const y=Number(b.dataset.price);
-
-    if(e.target.value==='asc') return x-y;
-    if(e.target.value==='desc') return y-x;
-    return 0;
-  });
-
-  items.forEach(item=>grid.appendChild(item));
+ const grid=$('#catalog');
+ const items=[...grid.children];
+ items.sort((a,b)=>{
+  const x=Number(a.dataset.price),y=Number(b.dataset.price);
+  return e.target.value==='asc'?x-y:y-x;
+ });
+ items.forEach(item=>grid.appendChild(item));
 });
 
-updateChance();
+$('#upgradeButton').addEventListener('click',()=>{
+ if(!sourcePrice){
+  $('#centerInfo').textContent='Сначала выбери предмет из инвентаря!';
+  return;
+ }
+ $('#centerInfo').textContent=
+  'Демо-расчёт: '+sourceName+' → '+targetName;
+});
+
+update();
 </script>
 </body>
 </html>
