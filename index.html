@@ -1,258 +1,379 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Majestic Upgrade</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b14;color:white;font-family:Arial,sans-serif}
-header{height:72px;background:#111522;border-bottom:1px solid #292e42;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
-.logo{font-size:22px;font-weight:900;color:#c45cff}
-.logo span{color:white}
-.balance{background:#20263a;border:1px solid #393e56;border-radius:9px;padding:12px 17px;font-size:13px}
-main{max-width:1450px;margin:25px auto;padding:12px}
-h1{font-size:23px;margin:0 0 7px}
-.sub{font-size:12px;color:#8991aa;margin-bottom:23px}
-.layout{display:grid;grid-template-columns:270px minmax(340px,1fr) 270px;gap:17px;align-items:start}
-.panel{background:#111522;border:1px solid #292e43;border-radius:13px;padding:17px;min-width:0}
-.panel-title{font-size:12px;letter-spacing:2px;color:#c1c5d6;margin:0 0 17px}
-.card{background:#1a2030;border:1px solid #303950;border-radius:10px;padding:12px;margin-bottom:11px;text-align:center;transition:.2s}
-.card.selected{border:1px solid #c45cff;background:#292039;box-shadow:0 0 13px #a43cda25}
-.emoji{font-size:34px;margin-bottom:8px}
+body{margin:0;background:#090b12;color:#fff;font-family:Arial,sans-serif}
+header{height:76px;background:#101522;border-bottom:1px solid #292e40;display:flex;align-items:center;justify-content:space-between;padding:0 35px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:#c46aff}
+.logo span{color:#fff}
+.balance{background:#1b2233;border:1px solid #343c52;border-radius:9px;padding:13px 18px;font-size:13px}
+main{max-width:1500px;margin:30px auto;padding:0 18px}
+.heading{margin-bottom:22px}
+.heading h1{font-size:24px;margin:0 0 7px}
+.heading p{color:#858da5;font-size:12px;margin:0}
+.layout{display:grid;grid-template-columns:270px minmax(350px,1fr) 270px;gap:17px;align-items:start}
+.panel{background:#111725;border:1px solid #293249;border-radius:13px;padding:17px;min-width:0}
+.panel-title{font-size:12px;letter-spacing:2px;color:#abb4ca;margin:0 0 17px}
+.card{background:#1a2233;border:1px solid #303c53;border-radius:10px;padding:13px;margin-bottom:11px;text-align:center;transition:.2s}
+.card.selected{border-color:#c66aff;background:#292039;box-shadow:0 0 14px #b34fe522}
+.emoji{font-size:35px;margin-bottom:8px}
 .card strong{font-size:13px}
-.price{font-size:12px;color:#9da6bd;margin:7px 0}
-.actions{display:flex;gap:6px;margin-top:10px}
-.small-btn{flex:1;padding:9px 5px;border:0;border-radius:7px;background:#30374c;color:white;font-size:10px;font-weight:bold;cursor:pointer}
-.small-btn.sell{background:#713b55}
-.small-btn.choose{background:#693bb0}
-.small-btn:disabled{opacity:.4;cursor:not-allowed}
-.center{text-align:center;padding:17px 20px 22px}
-.center h2{font-size:20px;margin:0}
-.center .sub{margin:7px 0 10px}
-.selected-items{display:flex;align-items:center;justify-content:center;gap:25px;margin:8px auto 10px}
-.selected-box{width:125px;min-height:75px;background:#1a2030;border:1px solid #343b53;border-radius:9px;padding:9px}
-.selected-box .emoji{font-size:27px;margin:0 0 5px}
-.selected-box strong{font-size:11px}
-.arrow-icon{color:#c45cff;font-size:23px}
-.wheel-wrap{width:220px;height:220px;margin:8px auto 12px;position:relative}
-.wheel{position:absolute;inset:0;border-radius:50%;border:7px solid #343951;background:conic-gradient(#ad45df 0deg 45deg,#242d49 45deg 90deg,#ad45df 90deg 135deg,#242d49 135deg 180deg,#ad45df 180deg 225deg,#242d49 225deg 270deg,#ad45df 270deg 315deg,#242d49 315deg 360deg);box-shadow:0 0 25px #983bdb44,inset 0 0 20px #0009}
-.wheel:after{content:"";position:absolute;inset:35%;border-radius:50%;background:#111522;border:4px solid #bd65ed}
-.wheel-label{position:absolute;left:50%;top:50%;width:50px;margin-left:-25px;margin-top:-7px;text-align:center;font-size:9px;font-weight:bold;color:white;text-shadow:0 1px 5px black}
-.pointer{position:absolute;z-index:5;left:50%;bottom:50%;height:48%;width:4px;background:white;border-radius:5px;transform-origin:50% 100%;transform:rotate(0deg);filter:drop-shadow(0 0 5px white)}
-.pointer:before{content:"";position:absolute;top:-8px;left:-6px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:15px solid white}
-.pointer:after{content:"";position:absolute;bottom:-6px;left:-5px;width:14px;height:14px;border-radius:50%;background:white;border:3px solid #a34ce2}
-.wheel-info{font-size:12px;color:#aab1c8;margin:7px}
-.upgrade-btn{width:100%;max-width:280px;padding:16px;border:1px solid #d69bff;border-radius:9px;background:linear-gradient(100deg,#a13ddd,#6337bc);color:white;font-size:16px;font-weight:900;letter-spacing:2px;cursor:pointer;box-shadow:0 0 20px #963be44a}
-.upgrade-btn:hover{filter:brightness(1.2)}
-.upgrade-btn:disabled{opacity:.5;cursor:wait}
-.status{min-height:22px;margin-top:12px;font-size:12px;color:#d0a4ff}
-.shop-card{display:flex;align-items:center;gap:9px;background:#1a2030;border:1px solid #303950;border-radius:9px;padding:10px;margin-bottom:10px}
-.shop-card.selected{border-color:#c45cff;background:#292039}
-.shop-card .emoji{font-size:27px;margin:0}
+.price{color:#aab3c9;font-size:12px;margin-top:7px}
+.card-buttons{display:flex;gap:6px;margin-top:12px}
+.btn-small{flex:1;padding:9px 5px;border:0;border-radius:6px;background:#303b52;color:white;font-size:10px;font-weight:bold;cursor:pointer}
+.btn-small:hover{filter:brightness(1.25)}
+.sell{background:#753b52}
+.shop-card{display:flex;align-items:center;gap:9px;background:#1a2233;border:1px solid #303c53;border-radius:9px;padding:10px;margin-bottom:10px}
+.shop-card.selected{border-color:#c66aff;background:#292039}
+.shop-card .emoji{font-size:26px;margin:0}
 .shop-data{flex:1;min-width:0}
 .shop-data strong{font-size:11px}
-.shop-data small{display:block;color:#9da6bd;margin-top:5px;font-size:10px}
-.shop-card button{border:0;background:#693bb0;color:white;border-radius:6px;padding:8px;font-size:10px;cursor:pointer}
-.hint{background:#1a2030;padding:11px;border-radius:8px;color:#8f98b2;font-size:10px;line-height:1.6;margin-top:15px}
-@media(max-width:950px){.layout{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}}
-@media(max-width:560px){header{padding:0 12px}.logo{font-size:15px}.balance{font-size:10px;padding:9px}.layout{grid-template-columns:1fr}.center{grid-column:auto}.selected-items{gap:12px}}
+.shop-data small{display:block;color:#aab3c9;margin-top:5px;font-size:10px}
+.choose{background:#7040b8;color:white;border:0;border-radius:6px;padding:9px 10px;font-size:10px;font-weight:bold;cursor:pointer}
+.center{text-align:center;padding:20px 20px 23px}
+.center h2{font-size:21px;margin:0}
+.center-desc{font-size:12px;color:#8993ac;margin:7px 0 13px}
+.selection{display:flex;justify-content:center;align-items:center;gap:15px;margin:12px 0 14px}
+.selected-box{width:135px;min-height:84px;background:#1a2233;border:1px solid #36415a;border-radius:10px;padding:10px}
+.selected-box .emoji{font-size:27px;margin:0 0 5px}
+.selected-box strong{font-size:11px}
+.selected-box small{display:block;color:#aab3c9;margin-top:5px;font-size:10px}
+.arrow{color:#c66aff;font-size:23px}
+.chance-panel{max-width:390px;margin:0 auto 13px;background:#1a2233;border:1px solid #303b52;border-radius:10px;padding:14px}
+.chance-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#aeb8cc}
+.chance-number{font-size:26px;color:#4ce1a1;font-weight:900}
+input[type=range]{width:100%;margin:16px 0 8px;accent-color:#4ce1a1;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:10px;color:#8792a9}
+.wheel-wrap{width:250px;height:250px;position:relative;margin:13px auto 16px}
+.wheel{position:absolute;inset:0;border-radius:50%;border:7px solid #30394f;box-shadow:0 0 25px #0009,inset 0 0 20px #0005}
+.wheel-text{position:absolute;inset:0;pointer-events:none}
+.wheel-text span{position:absolute;font-size:11px;font-weight:900;text-shadow:0 2px 5px #000;white-space:nowrap}
+.wheel-text .win{top:29%;left:18%;color:#fff}
+.wheel-text .lose{top:67%;right:12%;color:#fff}
+.pointer{position:absolute;z-index:5;left:50%;top:50%;height:46%;width:4px;background:white;border-radius:5px;transform-origin:50% 100%;transform:translateY(-100%) rotate(0deg);filter:drop-shadow(0 0 5px white)}
+.pointer:before{content:"";position:absolute;top:-8px;left:-6px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:15px solid white}
+.pointer:after{content:"";position:absolute;bottom:-6px;left:-5px;width:14px;height:14px;border-radius:50%;background:white;border:3px solid #a34ce2}
+.wheel-hub{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:#111725;border:4px solid #d27bff;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900}
+.legend{display:flex;justify-content:center;gap:18px;margin:8px 0 15px;font-size:11px;color:#adb6c9}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.green{background:#20bd83}
+.red{background:#d34b60}
+.upgrade-btn{width:100%;max-width:300px;padding:16px;background:linear-gradient(100deg,#a33cda,#6239bd);border:1px solid #d08aff;border-radius:9px;color:white;font-size:16px;font-weight:900;letter-spacing:2px;cursor:pointer;box-shadow:0 0 20px #923de344}
+.upgrade-btn:disabled{opacity:.5;cursor:wait}
+.status{min-height:25px;margin-top:13px;font-size:13px;color:#c99aff}
+.hint{margin-top:17px;padding:12px;background:#1a2233;border-radius:8px;color:#8793aa;font-size:10px;line-height:1.6}
+.empty{font-size:11px;color:#8793aa;padding:20px 5px;text-align:center}
+@media(max-width:1000px){.layout{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}}
+@media(max-width:600px){header{padding:0 12px}.logo{font-size:15px}.balance{font-size:10px;padding:9px}.layout{grid-template-columns:1fr}.center{grid-column:auto}.selection{gap:7px}.selected-box{width:120px}.wheel-wrap{width:225px;height:225px}}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">MAJESTIC <span>UPGRADE</span></div>
- <div class="balance">БАЛАНС: <b id="balance">50 000 $</b></div>
+ <div class="balance">БАЛАНС: <b>DEMO</b></div>
 </header>
 
 <main>
-<h1>Система апгрейда</h1>
-<div class="sub">Выбирай предметы и используй демонстрационный апгрейд</div>
-
-<div class="layout">
-
-<section class="panel">
-<h3 class="panel-title">ИНВЕНТАРЬ</h3>
-<div id="inventory"></div>
-</section>
-
-<section class="panel center">
-<h2>UPGRADE</h2>
-<div class="sub">Выбери предмет из инвентаря и магазина</div>
-
-<div class="selected-items">
- <div class="selected-box" id="source">
-  <div class="emoji">📦</div><strong>ТВОЙ ПРЕДМЕТ</strong>
+ <div class="heading">
+  <h1>UPGRADE SYSTEM</h1>
+  <p>Выбери свой предмет, цель и установи вероятность успеха</p>
  </div>
- <div class="arrow-icon">➜</div>
- <div class="selected-box" id="target">
-  <div class="emoji">🎁</div><strong>ЖЕЛАЕМЫЙ ПРЕДМЕТ</strong>
+
+ <div class="layout">
+
+  <section class="panel">
+   <h3 class="panel-title">ИНВЕНТАРЬ</h3>
+   <div id="inventory"></div>
+  </section>
+
+  <section class="panel center">
+   <h2>АПГРЕЙД ПРЕДМЕТОВ</h2>
+   <div class="center-desc">Улучшай предметы на более дорогие</div>
+
+   <div class="selection">
+    <div class="selected-box" id="sourceBox">
+     <div class="emoji">📦</div><strong>ТВОЙ ПРЕДМЕТ</strong>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="selected-box" id="targetBox">
+     <div class="emoji">🎁</div><strong>ЦЕЛЬ АПГРЕЙДА</strong>
+    </div>
+   </div>
+
+   <div class="chance-panel">
+    <div class="chance-top">
+     <span>ШАНС УСПЕХА</span>
+     <span class="chance-number" id="chanceNumber">40%</span>
+    </div>
+    <input type="range" id="chanceSlider" min="1" max="99" value="40">
+    <div class="range-labels">
+     <span>1%</span><span>99%</span>
+    </div>
+   </div>
+
+   <div class="wheel-wrap">
+    <div class="wheel" id="wheel"></div>
+    <div class="wheel-text">
+     <span class="win" id="winLabel">УСПЕХ</span>
+     <span class="lose" id="loseLabel">НЕУДАЧА</span>
+    </div>
+    <div class="pointer" id="pointer"></div>
+    <div class="wheel-hub">M</div>
+   </div>
+
+   <div class="legend">
+    <span><i class="dot green"></i>УСПЕХ</span>
+    <span><i class="dot red"></i>НЕУДАЧА</span>
+   </div>
+
+   <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">
+    АПГРЕЙД
+   </button>
+   <div class="status" id="status">Выбери два предмета для начала</div>
+
+   <div class="hint">
+    DEMO MODE · Все предметы и результаты виртуальные.
+    При неудаче исходный предмет остаётся в инвентаре.
+   </div>
+  </section>
+
+  <section class="panel">
+   <h3 class="panel-title">МАГАЗИН</h3>
+   <div id="shop"></div>
+  </section>
+
  </div>
-</div>
-
-<div class="wheel-wrap">
- <div class="wheel" id="wheel"></div>
- <div class="pointer" id="pointer"></div>
-</div>
-
-<div class="wheel-info">Стрелка вращается 4,5 секунды</div>
-<button class="upgrade-btn" id="upgrade" onclick="upgradeItem()">АПГРЕЙД</button>
-<div class="status" id="status">Выбери два предмета</div>
-
-<div class="hint">
-Демонстрационный режим. Результат определяется сравнением виртуальной стоимости предметов. Реальные деньги и игровые активы не используются.
-</div>
-</section>
-
-<section class="panel">
-<h3 class="panel-title">МАГАЗИН</h3>
-<div id="shop"></div>
-</section>
-
-</div>
 </main>
 
 <script>
-let balance=50000;
-let spinning=false;
-let sourceId=null;
-let targetId=null;
-let nextId=3;
-
-let inventory=[
-{id:1,name:'BMW M5',emoji:'🚗',price:300000},
-{id:2,name:'Rolex',emoji:'⌚',price:250000}
+const inventory=[
+ {id:1,name:'BMW M5',emoji:'🚗',price:300000},
+ {id:2,name:'Rolex',emoji:'⌚',price:250000},
+ {id:3,name:'Алмаз',emoji:'💎',price:180000}
 ];
 
 const shop=[
-{name:'Mercedes',emoji:'🚘',price:10000},
-{name:'Золотые часы',emoji:'⌚',price:15000},
-{name:'Алмаз',emoji:'💎',price:20000},
-{name:'Спорткар',emoji:'🏎️',price:25000},
-{name:'Суперкар',emoji:'🏎️',price:40000},
-{name:'Редкий скин',emoji:'🎭',price:50000}
+ {id:101,name:'Mercedes AMG',emoji:'🚘',price:500000},
+ {id:102,name:'Lamborghini',emoji:'🏎️',price:800000},
+ {id:103,name:'Ferrari',emoji:'🏎️',price:1200000},
+ {id:104,name:'Bugatti',emoji:'🚘',price:2000000},
+ {id:105,name:'Редкий предмет',emoji:'💎',price:350000},
+ {id:106,name:'Золотые часы',emoji:'⌚',price:400000},
+ {id:107,name:'Элитный скин',emoji:'🎭',price:650000}
 ];
 
-function money(n){return n.toLocaleString('ru-RU')+' $'}
+let sourceId=null;
+let targetId=null;
+let spinning=false;
+let nextId=10;
 
-function updateBalance(){
-document.getElementById('balance').textContent=money(balance);
+const slider=document.getElementById('chanceSlider');
+const wheel=document.getElementById('wheel');
+const pointer=document.getElementById('pointer');
+const status=document.getElementById('status');
+
+function chance(){
+ return Number(slider.value);
 }
 
+function money(value){
+ return value.toLocaleString('ru-RU')+' $';
+}
+
+function selectedSource(){
+ return inventory.find(x=>x.id===sourceId);
+}
+
+function selectedTarget(){
+ return shop.find(x=>x.id===targetId);
+}
+
+function updateWheel(){
+ const p=chance();
+ const angle=p*3.6;
+ wheel.style.background=
+  `conic-gradient(from -90deg,#20bd83 0deg ${angle}deg,#d34b60 ${angle}deg 360deg)`;
+ document.getElementById('chanceNumber').textContent=p+'%';
+ document.getElementById('winLabel').textContent='УСПЕХ '+p+'%';
+ document.getElementById('loseLabel').textContent='МИМО '+(100-p)+'%';
+}
+
+slider.addEventListener('input',()=>{
+ updateWheel();
+});
+
 function renderInventory(){
-document.getElementById('inventory').innerHTML=inventory.map(item=>`
-<div class="card ${sourceId===item.id?'selected':''}">
- <div class="emoji">${item.emoji}</div>
- <strong>${item.name}</strong>
- <div class="price">${money(item.price)}</div>
- <div class="actions">
-  <button class="small-btn choose" onclick="selectSource(${item.id})">ВЫБРАТЬ</button>
-  <button class="small-btn sell" onclick="sellItem(${item.id})">ПРОДАТЬ</button>
- </div>
-</div>`).join('') || '<div class="hint">Инвентарь пуст</div>';
+ const el=document.getElementById('inventory');
+ el.innerHTML=inventory.map(item=>`
+  <div class="card ${item.id===sourceId?'selected':''}">
+   <div class="emoji">${item.emoji}</div>
+   <strong>${item.name}</strong>
+   <div class="price">${money(item.price)}</div>
+   <div class="card-buttons">
+    <button class="btn-small" onclick="selectSource(${item.id})">ВЫБРАТЬ</button>
+    <button class="btn-small sell" onclick="sellItem(${item.id})">ПРОДАТЬ</button>
+   </div>
+  </div>
+ `).join('') || '<div class="empty">Инвентарь пуст</div>';
 }
 
 function renderShop(){
-document.getElementById('shop').innerHTML=shop.map((item,i)=>`
-<div class="shop-card ${targetId===i?'selected':''}">
- <div class="emoji">${item.emoji}</div>
- <div class="shop-data">
-  <strong>${item.name}</strong>
-  <small>${money(item.price)}</small>
- </div>
- <button onclick="selectTarget(${i})">ВЫБРАТЬ</button>
-</div>`).join('');
+ const source=selectedSource();
+ const available=shop.filter(x=>!source || x.price>source.price);
+ const el=document.getElementById('shop');
+
+ if(!available.length){
+  el.innerHTML='<div class="empty">Нет подходящих предметов</div>';
+  return;
+ }
+
+ el.innerHTML=available.map(item=>`
+  <div class="shop-card ${item.id===targetId?'selected':''}">
+   <div class="emoji">${item.emoji}</div>
+   <div class="shop-data">
+    <strong>${item.name}</strong>
+    <small>${money(item.price)}</small>
+   </div>
+   <button class="choose" onclick="selectTarget(${item.id})">ВЫБРАТЬ</button>
+  </div>
+ `).join('');
+}
+
+function renderSelected(){
+ const a=selectedSource();
+ const b=selectedTarget();
+
+ document.getElementById('sourceBox').innerHTML=a?
+ `<div class="emoji">${a.emoji}</div><strong>${a.name}</strong><small>${money(a.price)}</small>`:
+ '<div class="emoji">📦</div><strong>ТВОЙ ПРЕДМЕТ</strong>';
+
+ document.getElementById('targetBox').innerHTML=b?
+ `<div class="emoji">${b.emoji}</div><strong>${b.name}</strong><small>${money(b.price)}</small>`:
+ '<div class="emoji">🎁</div><strong>ЦЕЛЬ АПГРЕЙДА</strong>';
 }
 
 function selectSource(id){
-if(spinning)return;
-sourceId=id;
-renderInventory();
-showSelected();
+ if(spinning)return;
+ sourceId=id;
+ const a=selectedSource();
+ const b=selectedTarget();
+
+ if(b && b.price<=a.price)targetId=null;
+
+ renderInventory();
+ renderShop();
+ renderSelected();
+ status.textContent='Теперь выбери более дорогой предмет';
 }
 
 function selectTarget(id){
-if(spinning)return;
-targetId=id;
-renderShop();
-showSelected();
-}
+ if(spinning)return;
+ const item=shop.find(x=>x.id===id);
+ const a=selectedSource();
 
-function showSelected(){
-const source=inventory.find(x=>x.id===sourceId);
-const target=shop[targetId];
+ if(!a){
+  status.textContent='Сначала выбери предмет из инвентаря';
+  return;
+ }
+ if(!item || item.price<=a.price){
+  status.textContent='Целевой предмет должен быть дороже!';
+  return;
+ }
 
-document.getElementById('source').innerHTML=source
-?`<div class="emoji">${source.emoji}</div><strong>${source.name}</strong><div class="price">${money(source.price)}</div>`
-:'<div class="emoji">📦</div><strong>ТВОЙ ПРЕДМЕТ</strong>';
-
-document.getElementById('target').innerHTML=target
-?`<div class="emoji">${target.emoji}</div><strong>${target.name}</strong><div class="price">${money(target.price)}</div>`
-:'<div class="emoji">🎁</div><strong>ЖЕЛАЕМЫЙ ПРЕДМЕТ</strong>';
+ targetId=id;
+ renderShop();
+ renderSelected();
+ status.textContent='Настрой шанс и нажми АПГРЕЙД';
 }
 
 function sellItem(id){
-if(spinning)return;
-const item=inventory.find(x=>x.id===id);
-if(!item)return;
-balance+=item.price;
-inventory=inventory.filter(x=>x.id!==id);
-if(sourceId===id)sourceId=null;
-updateBalance();
-renderInventory();
-showSelected();
+ if(spinning)return;
+ const index=inventory.findIndex(x=>x.id===id);
+ if(index<0)return;
+ inventory.splice(index,1);
+ if(sourceId===id){
+  sourceId=null;
+  targetId=null;
+ }
+ renderInventory();
+ renderShop();
+ renderSelected();
 }
 
-function upgradeItem(){
-if(spinning)return;
+function startUpgrade(){
+ if(spinning)return;
+ const a=selectedSource();
+ const b=selectedTarget();
 
-const source=inventory.find(x=>x.id===sourceId);
-const target=shop[targetId];
+ if(!a || !b){
+  status.textContent='Выбери исходный и целевой предмет!';
+  return;
+ }
+ if(b.price<=a.price){
+  status.textContent='Целевой предмет должен быть дороже исходного!';
+  return;
+ }
 
-if(!source){alert('Сначала выбери предмет из инвентаря!');return}
-if(!target){alert('Теперь выбери желаемый предмет в магазине!');return}
+ spinning=true;
+ const p=chance();
+ const success=Math.random()*100<p;
 
-spinning=true;
-document.getElementById('upgrade').disabled=true;
-document.getElementById('status').textContent='Стрелка вращается...';
+ document.getElementById('upgradeBtn').disabled=true;
+ slider.disabled=true;
+ status.textContent='Колесо вращается...';
 
-const success=source.price>=target.price;
-const pointer=document.getElementById('pointer');
+ // Равномерно выбираем угол внутри сектора результата.
+ // Зелёный сектор занимает ровно p процентов окружности.
+ const angle=success
+  ? Math.random()*p*3.6
+  : p*3.6+Math.random()*(100-p)*3.6;
 
-pointer.style.transition='none';
-pointer.style.transform='rotate(0deg)';
-void pointer.offsetWidth;
+ pointer.style.transition='none';
+ pointer.style.transform='translateY(-100%) rotate(0deg)';
+ void pointer.offsetWidth;
 
-const stopAngle=success?22.5:67.5;
-pointer.style.transition='transform 4.5s cubic-bezier(.12,.75,.12,1)';
-pointer.style.transform=`rotate(${360*5+stopAngle}deg)`;
+ pointer.style.transition='transform 4.5s cubic-bezier(.12,.75,.12,1)';
+ pointer.style.transform=
+  `translateY(-100%) rotate(${360*5+angle}deg)`;
 
-setTimeout(()=>{
-if(success){
- const index=inventory.findIndex(x=>x.id===sourceId);
- inventory[index]={
-  id:nextId++,
-  name:target.name,
-  emoji:target.emoji,
-  price:target.price
- };
- sourceId=null;
- document.getElementById('status').textContent='✓ ДЕМО УСПЕХ! Предмет обновлён.';
-}else{
- document.getElementById('status').textContent='✕ ДЕМО: стоимость цели выше стоимости твоего предмета.';
+ setTimeout(()=>{
+  if(success){
+   const index=inventory.findIndex(x=>x.id===a.id);
+   if(index!==-1){
+    inventory[index]={
+     id:nextId++,
+     name:b.name,
+     emoji:b.emoji,
+     price:b.price
+    };
+   }
+   sourceId=null;
+   targetId=null;
+   status.textContent='✓ УСПЕХ! Ты получил '+b.name+'!';
+  }else{
+   status.textContent='✕ НЕУДАЧА! Стрелка остановилась в красной зоне.';
+  }
+
+  spinning=false;
+  document.getElementById('upgradeBtn').disabled=false;
+  slider.disabled=false;
+
+  renderInventory();
+  renderShop();
+  renderSelected();
+ },4550);
 }
-renderInventory();
-showSelected();
-spinning=false;
-document.getElementById('upgrade').disabled=false;
-},4600);
-}
 
-updateBalance();
+updateWheel();
 renderInventory();
 renderShop();
-showSelected();
+renderSelected();
 </script>
 </body>
 </html>
