@@ -634,5 +634,70 @@ renderInventory();
 renderCatalog();
 update();
 </script>
+ 
+$('spin').addEventListener('click',()=>{
+ if(spinning)return;
+
+ const source=inventory[selectedInventory];
+ const target=catalog[selectedCatalog];
+ if(!source||!target)return;
+
+ const chance=getChance();
+ const won=Math.random()*100<chance;
+
+ spinning=true;
+ $('spin').disabled=true;
+ $('spin').textContent='СТРЕЛКА ВРАЩАЕТСЯ...';
+
+ const pointer=document.querySelector('.pointer');
+
+ // Колесо остаётся неподвижным
+ $('ring').style.transform='none';
+
+ // Вращаем только стрелку
+ const finalAngle=360*6+Math.random()*360;
+
+ pointer.style.transition='none';
+ pointer.style.transform='translateX(-50%) rotate(0deg)';
+
+ requestAnimationFrame(()=>{
+  pointer.style.transition=
+   'transform 4.5s cubic-bezier(.12,.75,.12,1)';
+
+  pointer.style.transform=
+   `translateX(-50%) rotate(${finalAngle}deg)`;
+ });
+
+ setTimeout(()=>{
+  spinning=false;
+
+  $('spin').disabled=false;
+  $('spin').textContent='КРУТИТЬ КОЛЕСО';
+
+  if(won){
+   inventory.push({
+    name:target.name,
+    price:target.price,
+    art:target.art,
+    tag:'ВЫИГРЫШ'
+   });
+
+   toast('ЗАШЛО! Ты получил '+target.name);
+   $('wheelStatus').textContent='ПОБЕДА!';
+  }else{
+   toast('НЕ ЗАШЛО!');
+   $('wheelStatus').textContent='НЕУДАЧА';
+  }
+
+  inventory.splice(selectedInventory,1);
+  selectedInventory=-1;
+  manualChance=false;
+
+  renderInventory();
+  update();
+
+ },4700);
+});
+
 </body>
 </html>
