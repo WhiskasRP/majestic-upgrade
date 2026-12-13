@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majestic Upgrade</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#080a12;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header {
+  height:75px;
+  background:#101321;
+  border-bottom:1px solid #25283b;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 35px;
+}
+.logo {font-size:25px;font-weight:bold;color:#d36aff;}
+.logo span {color:white;}
+.balance {
+  background:#1b2032;
+  padding:13px 22px;
+  border-radius:10px;
+  border:1px solid #35334d;
+}
+main {max-width:1250px;margin:35px auto;padding:15px;}
+h2 {font-size:23px;margin-bottom:8px;}
+.subtitle {color:#858ba4;margin-bottom:25px;}
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:20px;
+}
+.panel {
+  background:#111523;
+  border:1px solid #282d43;
+  border-radius:15px;
+  padding:22px;
+}
+.items {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.item {
+  background:#191e30;
+  border:1px solid #30364e;
+  border-radius:12px;
+  padding:18px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.item:hover,.item.selected {
+  border-color:#c45cff;
+  background:#28203c;
+}
+.item .emoji {font-size:38px;margin-bottom:12px;}
+.item p {margin:7px 0;color:#aab0c6;font-size:13px;}
+.item strong {font-size:14px;}
+.upgrade {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:390px;
+}
+.circle {
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  background:conic-gradient(#c64eff 0% 25%,#292d40 25% 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin:20px auto;
+}
+.circle::before {
+  content:"";
+  position:absolute;
+  width:175px;
+  height:175px;
+  background:#111523;
+  border-radius:50%;
+}
+.circle-content {position:relative;text-align:center;}
+.percent {font-size:38px;font-weight:bold;}
+.small {font-size:12px;color:#9299b1;margin-top:5px;}
+input[type=range] {
+  width:100%;
+  accent-color:#c45cff;
+  cursor:pointer;
+}
+button {
+  background:linear-gradient(100deg,#a53bdf,#633dce);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:14px 30px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:15px;
+}
+button:hover {filter:brightness(1.2);}
+button:disabled {opacity:.5;cursor:not-allowed;}
+.info {
+  margin-top:20px;
+  background:#191e30;
+  border-radius:10px;
+  padding:15px;
+  color:#aab0c6;
+  font-size:13px;
+  line-height:1.6;
+}
+footer {text-align:center;color:#646b83;padding:30px;}
+@media(max-width:750px) {
+  header {padding:0 15px;}
+  .layout {grid-template-columns:1fr;}
+  main {margin:15px auto;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MAJESTIC <span>UPGRADE</span></div>
+  <div class="balance">DEMO BALANCE: <b>50 000</b></div>
+</header>
+
+<main>
+  <h2>Апгрейд предметов</h2>
+  <div class="subtitle">Демонстрация интерфейса Majestic Upgrade</div>
+
+  <div class="layout">
+
+    <section class="panel">
+      <h3>Мои предметы</h3>
+      <p class="subtitle">Выбери предмет для просмотра</p>
+
+      <div class="items">
+        <div class="item selected" onclick="selectItem(this,'🚗','BMW M5','300 000')">
+          <div class="emoji">🚗</div>
+          <strong>BMW M5</strong>
+          <p>300 000 $</p>
+        </div>
+
+        <div class="item" onclick="selectItem(this,'🔫','Desert Eagle','150 000')">
+          <div class="emoji">🔫</div>
+          <strong>Desert Eagle</strong>
+          <p>150 000 $</p>
+        </div>
+
+        <div class="item" onclick="selectItem(this,'💎','Алмаз','500 000')">
+          <div class="emoji">💎</div>
+          <strong>Алмаз</strong>
+          <p>500 000 $</p>
+        </div>
+
+        <div class="item" onclick="selectItem(this,'⌚','Rolex','250 000')">
+          <div class="emoji">⌚</div>
+          <strong>Rolex</strong>
+          <p>250 000 $</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel upgrade">
+      <h3>Вероятность</h3>
+
+      <div class="circle" id="circle">
+        <div class="circle-content">
+          <div class="percent" id="percent">25%</div>
+          <div class="small">ДЕМО ШАНС</div>
+        </div>
+      </div>
+
+      <p id="selectedName">🚗 BMW M5</p>
+      <p class="subtitle" id="selectedPrice">Стоимость: 300 000 $</p>
+
+      <label for="chance">Изменить вероятность демонстрации</label>
+      <input type="range" id="chance" min="1" max="100" value="25">
+
+      <div class="info">
+        Здесь отображается визуализация вероятности.
+        Ползунок меняет процент и оформление круга.
+        Никаких ставок и списания баланса нет.
+      </div>
+
+      <button onclick="preview()">Посмотреть анимацию</button>
+      <div id="message" class="small"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  MAJESTIC UPGRADE · FAN DEMO
+</footer>
+
+<script>
+const chance = document.getElementById('chance');
+const percent = document.getElementById('percent');
+const circle = document.getElementById('circle');
+
+function updateChance() {
+  const value = Number(chance.value);
+  percent.textContent = value + '%';
+  circle.style.background =
+    `conic-gradient(#c64eff 0% ${value}%, #292d40 ${value}% 100%)`;
+}
+
+chance.addEventListener('input',updateChance);
+
+function selectItem(element,emoji,name,price) {
+  document.querySelectorAll('.item').forEach(item =>
+    item.classList.remove('selected')
+  );
+  element.classList.add('selected');
+  document.getElementById('selectedName').textContent =
+    emoji + ' ' + name;
+  document.getElementById('selectedPrice').textContent =
+    'Стоимость: ' + price + ' $';
+}
+
+function preview() {
+  const button = document.querySelector('button');
+  const message = document.getElementById('message');
+
+  button.disabled = true;
+  message.textContent = 'Обновляем визуализацию...';
+
+  circle.animate([
+    {transform:'rotate(0deg)'},
+    {transform:'rotate(360deg)'}
+  ],{
+    duration:1000,
+    iterations:1
+  }).onfinish = () => {
+    message.textContent = 'Визуализация обновлена!';
+    button.disabled = false;
+  };
+}
+</script>
+
+</body>
