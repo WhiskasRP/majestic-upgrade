@@ -1,284 +1,577 @@
-// ===== ОБНОВЛЁННАЯ МЕХАНИКА MAJESTIC UPGRADE =====
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majestic Upgrade</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 5% 25%,#47112d 0,transparent 35%),radial-gradient(ellipse at 95% 60%,#102b49,transparent 45%),#090a14;color:#eee;font-family:Inter,Arial,sans-serif;font-size:12px}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.page{max-width:1120px;width:96%;margin:20px auto}
+.top,.panel,.upgrade{background:#10121f;border:1px solid #292b40;border-radius:12px}
+.top{padding:13px 17px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-left,.nav-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nav button{border:1px solid #292b40;background:#171927;border-radius:20px;padding:8px 11px;color:#b9bbca;font-size:9px}
+.nav button.active{background:#38234d;border-color:#a34cc7;color:white}
+.brand{font-size:17px;font-weight:900;color:#d66bff}
+.phoenix{color:#61dba4!important}
+.balance{display:flex;align-items:center;gap:4px}
+.balance button:first-child{padding:8px 12px}
+.plus{width:25px;height:25px;border:1px solid #8a4caa!important;border-radius:50%!important;background:#342044!important;color:#fff!important;font-size:17px!important;padding:0!important}
+.profile{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.profile-box{padding:7px 13px;border:1px solid #292b40;border-radius:8px;min-width:110px}
+.profile-box small{display:block;color:#777e96;font-size:8px}
+.profile-box b{font-size:11px}
+.green{color:#61dba4}
+.upgrade{margin-top:12px;padding:14px;display:grid;grid-template-columns:1fr 205px 1fr;gap:13px}
+.label{font-size:9px;color:#a8aabd;font-weight:800;letter-spacing:.5px;margin-bottom:9px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#df4bc7;margin-right:6px}
+.slot{height:145px;border:1px solid #35364b;border-radius:10px;background:#0d101c;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.slot.target{background:radial-gradient(ellipse,#383023,#0d101c 75%);border-color:#66563c}
+.empty{text-align:center;color:#8b8da2;line-height:1.8}
+.slot-item{display:none;text-align:center}
+.slot-item .art{font-size:53px}
+.slot-item b,.slot-item small{display:block;margin-top:6px}
+.slot-item small{color:#c6a76c}
+.slot-price{display:flex;justify-content:space-between;padding:9px 4px;color:#85899d;font-size:9px}
+.slot-price b{color:#fff}
+.control{margin-top:9px}
+.control-head{display:flex;justify-content:space-between;color:#999caf;font-size:9px;margin-bottom:7px}
+.control-head b{color:#f3f3fa}
+input[type=range]{width:100%;accent-color:#e23fc3;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;color:#777b91;font-size:8px;margin-top:4px}
+.quick{display:flex;gap:5px;margin-top:8px}
+.quick button{flex:1;background:#191b2b;border:1px solid #303146;border-radius:15px;padding:6px 2px;font-size:8px}
+.quick button:hover{border-color:#d94cc7}
+.center{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
+.wheel-wrap{position:relative;padding-top:12px}
+.pointer{position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:21px solid #fff;filter:drop-shadow(0 0 5px #f04bd8)}
+.ring{width:165px;height:165px;border-radius:50%;background:conic-gradient(#e33fcb 0deg 180deg,#29283c 180deg 360deg);display:grid;place-items:center;position:relative;box-shadow:0 0 25px #c333cb35;border:4px solid #29283c}
+.ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#151322;border:1px solid #383047}
+.ring-content{position:relative;text-align:center;pointer-events:none}
+.ring-content small{color:#e36b8c;font-size:8px}
+.ring-content strong{display:block;font-size:27px;color:#fa668c}
+.ring-content em{display:block;background:#57233d;border-radius:12px;padding:4px 9px;color:#ffb1d1;font-style:normal;font-size:8px;margin-top:5px}
+.spin{width:100%;margin-top:13px;background:linear-gradient(100deg,#8526a8,#d43bb8);border:0;border-radius:9px;padding:12px;color:white;font-size:10px;font-weight:900;letter-spacing:1px}
+.spin:disabled{opacity:.5;cursor:not-allowed}
+.center-info{color:#999caf;font-size:8px;margin-top:8px;text-align:center;min-height:12px}
+.bottom{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;margin-top:12px}
+.panel{padding:12px;min-width:0;min-height:380px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-head b{font-size:10px}
+.panel-head small{color:#85899e;font-size:8px}
+.blue{background:#378ee9;border:0;border-radius:18px;padding:8px 12px;color:white;font-size:9px}
+.filters{display:flex;gap:6px;margin:10px 0}
+.filters input,.filters select{width:100%;min-width:0;background:#111421;border:1px solid #292b3c;border-radius:8px;padding:9px;color:#c5c6d3;font-size:9px}
+.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.product{border:1px solid #292b40;background:#111522;border-radius:9px;overflow:hidden;min-width:0;position:relative;text-align:left;padding:0}
+.product:hover{border-color:#8e55bd}
+.product.selected{border-color:#c14ce4;box-shadow:0 0 0 1px #c14ce455}
+.product-image{height:85px;display:grid;place-items:center;background:radial-gradient(ellipse,#36364a,#111522 72%);font-size:40px}
+.product-image.gold{background:radial-gradient(ellipse,#55452b,#111522 75%)}
+.product-image.blue-bg{background:radial-gradient(ellipse,#254461,#111522 75%)}
+.product-info{padding:7px}
+.product-info b{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-info small{display:block;color:#b8bac8;font-size:9px;margin-top:5px}
+.tag{position:absolute;top:6px;left:6px;background:#59452b;color:#f2d18a;border:1px solid #8a6c38;border-radius:10px;padding:3px 6px;font-size:7px}
+.hint{color:#777d94;font-size:8px;margin-top:10px;line-height:1.6}
+.catalog-bottom{display:flex;justify-content:space-between;margin-top:12px;color:#85899d;font-size:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#24243a;border:1px solid #655080;padding:12px 18px;border-radius:10px;z-index:10;display:none;text-align:center;max-width:90%;font-weight:700}
+@media(max-width:800px){.upgrade{grid-template-columns:1fr 175px 1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.upgrade,.bottom{grid-template-columns:1fr}.center{padding:15px}.profile{justify-content:flex-start}.nav-right{margin-top:5px}}
+</style>
+</head>
+<body>
+<div class="page">
 
-let chanceWasChanged = false;
-let wheelBusy = false;
-
-// Добавляем стили колеса и стрелки
-const extraStyle = document.createElement('style');
-extraStyle.textContent = `
-.wheel-pointer {
- position:absolute;
- top:-9px;
- left:50%;
- transform:translateX(-50%);
- width:0;height:0;
- border-left:10px solid transparent;
- border-right:10px solid transparent;
- border-top:18px solid #fff;
- z-index:5;
- filter:drop-shadow(0 0 5px #f04bd8);
-}
-#ring {
- position:relative;
- transform:rotate(0deg);
-}
-#chanceSlider {
- width:100%;
- accent-color:#e33fcb;
- cursor:pointer;
- margin-top:10px;
-}
-#chanceSliderValue {
- color:#f16bd8;
- font-weight:800;
-}
-`;
-document.head.appendChild(extraStyle);
-
-// Стрелка на колесе
-const pointer = document.createElement('div');
-pointer.className = 'wheel-pointer';
-$('ring').appendChild(pointer);
-
-// Убираем старый плюсик процентов
-$('chancePlus').remove();
-
-// Добавляем ползунок шанса
-const chanceArea = document.querySelector('#targetSlot').parentElement.querySelector('.slider-area');
-chanceArea.innerHTML = `
- <div class="slider-info">
-  <span>Настройка шанса успеха</span>
-  <b id="chanceSliderValue">0%</b>
+<header class="top">
+ <div class="nav">
+  <div class="nav-left">
+   <span class="brand">✦</span>
+   <button class="active">✦</button>
+   <button>♧ Twitch</button>
+   <button>⚒ Ракетки</button>
+   <button>♙ Кейсы</button>
+   <button>♧ Ballas</button>
+   <button class="phoenix">● PHOENIX</button>
+  </div>
+  <div class="nav-right">
+   <button>⚡ Быстро</button>
+   <div class="balance">
+    <button id="balanceDisplay">0 $</button>
+    <button class="plus" id="balancePlus">+</button>
+   </div>
+   <button>⚙</button>
+   <button id="reset">↻ Сбросить</button>
+  </div>
  </div>
- <input type="range" id="chanceSlider"
- min="0" max="100" step="0.1" value="0">
- <div class="slider-info" style="margin-top:7px">
-  <span>0%</span><span>100%</span>
+ <div class="profile">
+  <div class="profile-box"><small>ПРОМОКОД</small><b>UNIT ▣</b></div>
+  <div class="profile-box"><small>Majestic Premium</small><b>7 дней</b></div>
+  <div class="profile-box"><small>Игровые деньги</small><b class="green">50 000 $</b></div>
  </div>
-`;
+</header>
 
-// Обновление доступных денег для ставки
-function updateBetLimit() {
- const bet = $('bet');
+<section class="upgrade">
+ <div>
+  <div class="label"><span class="dot"></span>ВАШ ПРЕДМЕТ</div>
+  <div class="slot">
+   <div class="empty" id="sourceEmpty">⬡<br>Выбери предмет из инвентаря</div>
+   <div class="slot-item" id="sourceDisplay">
+    <div class="art" id="sourceArt"></div>
+    <b id="sourceName"></b>
+    <small id="sourceCost"></small>
+   </div>
+  </div>
+  <div class="slot-price"><span>Стоимость предмета</span><b id="sourcePrice">0 $</b></div>
 
- bet.max = demoBalance;
- bet.value = demoBalance;
+  <div class="control">
+   <div class="control-head"><span>Деньги на ставку</span><b id="betValue">0 $</b></div>
+   <input type="range" id="bet" min="0" max="0" value="0">
+   <div class="range-labels"><span>0 $</span><span id="betMax">0 $</span></div>
+   <div class="quick">
+    <button data-bet="0">0%</button>
+    <button data-bet="25">25%</button>
+    <button data-bet="50">50%</button>
+    <button data-bet="100">Весь баланс</button>
+   </div>
+  </div>
+ </div>
 
- $('betValue').textContent = money(Number(bet.value));
+ <div class="center">
+  <div class="wheel-wrap">
+   <div class="pointer"></div>
+   <div class="ring" id="ring">
+    <div class="ring-content">
+     <small id="chanceLabel">ШАНС УСПЕХА</small>
+     <strong id="chance">—<span>%</span></strong>
+     <em id="wheelStatus">ОЖИДАНИЕ</em>
+    </div>
+   </div>
+  </div>
+  <button class="spin" id="spin" disabled>КРУТИТЬ КОЛЕСО</button>
+  <div class="center-info" id="centerInfo">Выбери два предмета</div>
+ </div>
+
+ <div>
+  <div class="label"><span class="dot"></span>ЖЕЛАЕМЫЙ ПРЕДМЕТ</div>
+  <div class="slot target">
+   <div class="empty" id="targetEmpty">⬡<br>Выбери предмет в магазине</div>
+   <div class="slot-item" id="targetDisplay">
+    <div class="art" id="targetArt"></div>
+    <b id="targetName"></b>
+    <small id="targetCost"></small>
+   </div>
+  </div>
+  <div class="slot-price"><span>Стоимость предмета</span><b id="targetPrice">0 $</b></div>
+
+  <div class="control">
+   <div class="control-head"><span>Шанс успеха</span><b id="chanceValue">0%</b></div>
+   <input type="range" id="chanceSlider" min="0" max="100" step="0.1" value="0">
+   <div class="range-labels"><span>0%</span><span>100%</span></div>
+   <div class="hint">Автоматический расчёт по стоимости предметов и ставке. Можно изменить вручную.</div>
+  </div>
+ </div>
+</section>
+
+<section class="bottom">
+ <div class="panel">
+  <div class="panel-head">
+   <div><b>◈ ИНВЕНТАРЬ</b> <small id="inventoryCount"></small></div>
+   <button class="blue" id="addItem">＋ Добавить предмет</button>
+  </div>
+  <div class="filters">
+   <input id="inventorySearch" placeholder="Поиск предмета">
+   <select id="inventorySort">
+    <option value="default">По умолчанию</option>
+    <option value="asc">Дешевле</option>
+    <option value="desc">Дороже</option>
+   </select>
+  </div>
+  <div class="inventory-grid" id="inventory"></div>
+  <div class="hint">Нажми на предмет, чтобы выбрать его для апгрейда.</div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <b>ДЛЯ АПГРЕЙДА · МАГАЗИН</b>
+   <small id="catalogCount"></small>
+  </div>
+  <div class="filters">
+   <input id="catalogSearch" placeholder="Поиск предмета">
+   <select id="catalogSort">
+    <option value="desc">Дороже</option>
+    <option value="asc">Дешевле</option>
+   </select>
+  </div>
+  <div class="product-grid" id="catalog"></div>
+  <div class="catalog-bottom">
+   <span>Выбери желаемый предмет</span>
+   <span id="catalogSummary"></span>
+  </div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+' $';
+
+let balance=0;
+let selectedInventory=-1;
+let selectedCatalog=-1;
+let manualChance=false;
+let spinning=false;
+let rotation=0;
+
+let inventory=[
+ {name:'Небольшой сувенир',price:250000,art:'🎭',tag:'ПРЕДМЕТ'},
+ {name:'Редкая маска',price:500000,art:'🎭',tag:'РЕДКОЕ'},
+ {name:'Золотые часы',price:750000,art:'⌚',tag:'РЕДКОЕ'},
+ {name:'Наушники',price:1200000,art:'🎧',tag:'АКСЕССУАР'},
+ {name:'Кристалл',price:2000000,art:'💎',tag:'РЕДКОЕ'}
+];
+
+let catalog=[
+ {name:'Подарочный набор',price:2500000,art:'🎁',tag:'МАГАЗИН'},
+ {name:'Золотая цепочка',price:3000000,art:'📿',tag:'РЕДКОЕ'},
+ {name:'Спортивная куртка',price:5000000,art:'🧥',tag:'ОДЕЖДА'},
+ {name:'Редкие часы',price:10000000,art:'⌚',tag:'РЕДКОЕ'},
+ {name:'Маска Phantom',price:4000000,art:'🎭',tag:'ХЭЛЛОУИН'},
+ {name:'Синий рюкзак',price:6500000,art:'🎒',tag:'АКСЕССУАР'},
+ {name:'Белая футболка',price:2000000,art:'👕',tag:'ЛЕТО'},
+ {name:'Кроссовки Street',price:3500000,art:'👟',tag:'ОДЕЖДА'},
+ {name:'Золотой браслет',price:8000000,art:'📿',tag:'РЕДКОЕ'},
+ {name:'Спортивный шлем',price:12000000,art:'⛑️',tag:'АКСЕССУАР'},
+ {name:'Неоновая маска',price:15000000,art:'👹',tag:'ХЭЛЛОУИН'},
+ {name:'Премиум очки',price:5500000,art:'🥽',tag:'АКСЕССУАР'},
+ {name:'Красная куртка',price:9000000,art:'🧥',tag:'ОДЕЖДА'},
+ {name:'Коллекционный предмет',price:25000000,art:'🏆',tag:'РЕДКОЕ'},
+ {name:'Редкий автомобиль',price:50000000,art:'🏎️',tag:'АВТО'},
+ {name:'Спортивный автомобиль',price:75000000,art:'🚙',tag:'АВТО'},
+ {name:'Эксклюзивный набор',price:100000000,art:'💎',tag:'РЕДКОЕ'},
+ {name:'Золотая маска',price:22000000,art:'🎭',tag:'ХЭЛЛОУИН'},
+ {name:'Тактический рюкзак',price:11000000,art:'🎒',tag:'АКСЕССУАР'},
+ {name:'Футболка Majestic',price:2500000,art:'👕',tag:'ОДЕЖДА'},
+ {name:'Летние очки',price:3000000,art:'🕶️',tag:'ЛЕТО'},
+ {name:'Кожаная куртка',price:18000000,art:'🧥',tag:'ОДЕЖДА'},
+ {name:'Редкий байк',price:35000000,art:'🏍️',tag:'АВТО'},
+ {name:'Купон коллекционера',price:65000000,art:'🎟️',tag:'РЕДКОЕ'},
+ {name:'Серебряная цепь',price:4500000,art:'📿',tag:'АКСЕССУАР'},
+ {name:'Зимняя шапка',price:2800000,art:'🧢',tag:'ЗИМА'},
+ {name:'Праздничный костюм',price:14000000,art:'🥋',tag:'ОДЕЖДА'},
+ {name:'Неоновые кроссовки',price:7000000,art:'👟',tag:'ОДЕЖДА'},
+ {name:'Суперкар',price:120000000,art:'🏎️',tag:'АВТО'},
+ {name:'Алмазный трофей',price:200000000,art:'💠',tag:'РЕДКОЕ'},
+ {name:'Маска демона',price:5000000,art:'👹',tag:'ХЭЛЛОУИН'},
+ {name:'Лимитированные часы',price:30000000,art:'⌚',tag:'РЕДКОЕ'},
+ {name:'Розовый рюкзак',price:2500000,art:'🎒',tag:'АКСЕССУАР'},
+ {name:'Футболка Classic',price:4000000,art:'👕',tag:'ОДЕЖДА'},
+ {name:'Золотой кубок',price:85000000,art:'🏆',tag:'РЕДКОЕ'},
+ {name:'Коллекционный автомобиль',price:150000000,art:'🚘',tag:'АВТО'}
+];
+
+function toast(message){
+ const t=$('toast');
+ t.textContent=message;
+ t.style.display='block';
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>t.style.display='none',2800);
 }
 
-// Новая формула апгрейда
-updateUpgrade = function() {
- const source = inventory[selectedInventory];
- const target = catalog[selectedCatalog];
+function getBet(){
+ return Number($('bet').value);
+}
 
- if(source) {
+function getChance(){
+ const source=inventory[selectedInventory];
+ const target=catalog[selectedCatalog];
+ if(!source||!target)return 0;
+
+ if(manualChance)return Number($('chanceSlider').value);
+
+ return Math.min(100,(source.price+getBet())/target.price*100);
+}
+
+function updateBalance(){
+ $('balanceDisplay').textContent=money(balance);
+ $('bet').max=balance;
+ $('betMax').textContent=money(balance);
+
+ // После пополнения ползунок автоматически использует весь баланс
+ $('bet').value=balance;
+ $('betValue').textContent=money(balance);
+ manualChance=false;
+ update();
+}
+
+function update(){
+ const source=inventory[selectedInventory];
+ const target=catalog[selectedCatalog];
+
+ if(source){
   $('sourceEmpty').style.display='none';
-  $('sourceHint').style.display='none';
-  $('sourceDisplay').style.display='flex';
+  $('sourceDisplay').style.display='block';
   $('sourceArt').textContent=source.art;
   $('sourceName').textContent=source.name;
   $('sourceCost').textContent=money(source.price);
   $('sourcePrice').textContent=money(source.price);
- } else {
+ }else{
   $('sourceEmpty').style.display='block';
-  $('sourceHint').style.display='block';
   $('sourceDisplay').style.display='none';
   $('sourcePrice').textContent='0 $';
  }
 
- if(target) {
+ if(target){
   $('targetEmpty').style.display='none';
-  $('targetHint').style.display='none';
-  $('targetDisplay').style.display='flex';
+  $('targetDisplay').style.display='block';
   $('targetArt').textContent=target.art;
   $('targetName').textContent=target.name;
   $('targetCost').textContent=money(target.price);
   $('targetPrice').textContent=money(target.price);
- } else {
+ }else{
   $('targetEmpty').style.display='block';
-  $('targetHint').style.display='block';
   $('targetDisplay').style.display='none';
   $('targetPrice').textContent='0 $';
  }
 
- if(source && target) {
-  const bet = Number($('bet').value);
-  const totalStake = source.price + bet;
+ const ready=!!source&&!!target;
+ const chance=ready?getChance():0;
+ const total=source?source.price+getBet():0;
 
-  const automaticChance = Math.min(
-   100,
-   totalStake / target.price * 100
-  );
+ $('chance').innerHTML=ready?chance.toFixed(2)+'<span>%</span>':'—<span>%</span>';
+ $('chanceValue').textContent=ready?chance.toFixed(2)+'%':'0%';
+ $('chanceSlider').value=ready?chance:0;
+ $('betValue').textContent=money(getBet());
 
-  const slider = $('chanceSlider');
+ $('ring').style.background=
+  `conic-gradient(#e33fcb 0 ${chance*3.6}deg,#29283c ${chance*3.6}deg 360deg)`;
 
-  if(!chanceWasChanged) {
-   slider.value = automaticChance;
+ $('centerInfo').textContent=ready?
+  money(total)+' → '+money(target.price):
+  'Выбери два предмета';
+
+ $('spin').disabled=!ready||spinning;
+}
+
+function makeCard(item,index,selected,kind){
+ const card=document.createElement('button');
+ card.className='product'+(selected?' selected':'');
+ const bg=item.price>=10000000?'gold':item.price>=5000000?'blue-bg':'';
+
+ const tag=document.createElement('span');
+ tag.className='tag';
+ tag.textContent=item.tag;
+ card.appendChild(tag);
+
+ const picture=document.createElement('div');
+ picture.className='product-image '+bg;
+ picture.textContent=item.art;
+ card.appendChild(picture);
+
+ const info=document.createElement('div');
+ info.className='product-info';
+
+ const name=document.createElement('b');
+ name.textContent=item.name;
+ info.appendChild(name);
+
+ const price=document.createElement('small');
+ price.textContent=money(item.price);
+ info.appendChild(price);
+
+ card.appendChild(info);
+
+ card.addEventListener('click',()=>{
+  if(spinning)return;
+
+  if(kind==='inventory'){
+   selectedInventory=index;
+  }else{
+   selectedCatalog=index;
   }
 
-  const chance = Number(slider.value);
+  manualChance=false;
+  renderInventory();
+  renderCatalog();
+  update();
+ });
 
-  $('chanceSliderValue').textContent =
-   chance.toFixed(2) + '%';
+ return card;
+}
 
-  $('chance').innerHTML =
-   chance.toFixed(2) + '<span>%</span>';
+function renderInventory(){
+ const q=$('inventorySearch').value.toLowerCase();
+ let list=inventory.map((item,index)=>({...item,index}))
+  .filter(x=>x.name.toLowerCase().includes(q));
 
-  $('chancePercent').textContent =
-   'Ставка: ' + money(totalStake);
+ const sort=$('inventorySort').value;
+ if(sort==='asc')list.sort((a,b)=>a.price-b.price);
+ if(sort==='desc')list.sort((a,b)=>b.price-a.price);
 
-  $('ring').style.background =
-   `conic-gradient(
-    #e33fcb 0 ${chance*3.6}deg,
-    #29283c ${chance*3.6}deg 360deg
-   )`;
+ $('inventory').innerHTML='';
+ list.forEach(item=>{
+  $('inventory').appendChild(
+   makeCard(item,item.index,item.index===selectedInventory,'inventory')
+  );
+ });
 
-  $('centerInfo').textContent =
-   money(totalStake) + ' → ' + money(target.price);
+ $('inventoryCount').textContent=inventory.length+' предметов';
+}
 
-  $('upgradeButton').disabled = wheelBusy;
+function renderCatalog(){
+ const q=$('catalogSearch').value.toLowerCase();
+ let list=catalog.map((item,index)=>({...item,index}))
+  .filter(x=>x.name.toLowerCase().includes(q));
 
- } else {
-  $('chance').innerHTML='—<span>%</span>';
-  $('chanceSliderValue').textContent='0%';
-  $('chanceSlider').value=0;
-  $('chancePercent').textContent='—';
+ list.sort((a,b)=>$('catalogSort').value==='asc'?
+  a.price-b.price:b.price-a.price);
 
-  $('ring').style.background =
-   'conic-gradient(#29283c 0deg 360deg)';
+ $('catalog').innerHTML='';
+ list.forEach(item=>{
+  $('catalog').appendChild(
+   makeCard(item,item.index,item.index===selectedCatalog,'catalog')
+  );
+ });
 
-  $('centerInfo').textContent =
-   'Выбери оба предмета';
+ $('catalogCount').textContent=list.length+' предметов';
+ $('catalogSummary').textContent='Показано '+list.length;
+}
 
-  $('upgradeButton').disabled=true;
- }
-};
-
-// Пересчёт при изменении ставки
-$('bet').addEventListener('input',()=>{
- $('betValue').textContent=money(Number($('bet').value));
- chanceWasChanged=false;
- updateUpgrade();
-});
-
-// Изменение процента ползунком
-$('chanceSlider').addEventListener('input',()=>{
- chanceWasChanged=true;
- updateUpgrade();
-});
-
-// Смена предметов возвращает автоматический расчёт
-$('inventory').addEventListener('click',()=>{
- chanceWasChanged=false;
- updateUpgrade();
-});
-
-$('catalog').addEventListener('click',()=>{
- chanceWasChanged=false;
- updateUpgrade();
-});
-
-// Обновляем кнопку баланса
-const oldBalanceButton = $('balancePlus');
-const newBalanceButton = oldBalanceButton.cloneNode(true);
-oldBalanceButton.replaceWith(newBalanceButton);
-
-newBalanceButton.addEventListener('click',()=>{
- const entered=prompt(
-  'Введи баланс:',
-  String(demoBalance)
- );
-
+// Баланс
+$('balancePlus').addEventListener('click',()=>{
+ const entered=prompt('Введи свой демо-баланс в долларах:',String(balance));
  if(entered===null)return;
 
- const value=Number(
-  entered.replace(/\s/g,'').replace(',','.')
- );
+ const value=Number(entered.replace(/\s/g,'').replace(',','.'));
 
- if(!Number.isFinite(value)||value<0) {
-  showToast('Неправильная сумма');
+ if(!Number.isFinite(value)||value<0){
+  toast('Введи правильную сумму');
   return;
  }
 
- demoBalance=value;
-
- $('balanceDisplay').textContent=money(demoBalance);
-
- updateBetLimit();
- chanceWasChanged=false;
- updateUpgrade();
-
- showToast('Баланс обновлён');
+ balance=value;
+ updateBalance();
+ toast('Баланс обновлён: '+money(balance));
 });
 
-// Колесо: вращение и результат
-const oldUpgradeButton=$('upgradeButton');
-const newUpgradeButton=oldUpgradeButton.cloneNode(true);
-oldUpgradeButton.replaceWith(newUpgradeButton);
+// Ставка
+$('bet').addEventListener('input',()=>{
+ $('betValue').textContent=money(getBet());
+ if(!manualChance)update();
+});
 
-newUpgradeButton.textContent='КРУТИТЬ КОЛЕСО';
+document.querySelectorAll('[data-bet]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  $('bet').value=balance*Number(button.dataset.bet)/100;
+  manualChance=false;
+  update();
+ });
+});
 
-newUpgradeButton.addEventListener('click',()=>{
- if(wheelBusy)return;
+// Шанс
+$('chanceSlider').addEventListener('input',()=>{
+ manualChance=true;
+ update();
+});
+
+// Поиск и сортировка
+$('inventorySearch').addEventListener('input',renderInventory);
+$('catalogSearch').addEventListener('input',renderCatalog);
+$('inventorySort').addEventListener('change',renderInventory);
+$('catalogSort').addEventListener('change',renderCatalog);
+
+// Добавление тестового предмета в инвентарь
+$('addItem').addEventListener('click',()=>{
+ const priceInput=prompt('Цена нового предмета в долларах:', '500000');
+ if(priceInput===null)return;
+
+ const price=Number(priceInput.replace(/\s/g,'').replace(',','.'));
+ if(!Number.isFinite(price)||price<=0){
+  toast('Неправильная цена');
+  return;
+ }
+
+ const name=prompt('Название предмета:', 'Новый предмет');
+ if(!name)return;
+
+ inventory.push({name,price,art:'🎁',tag:'НОВЫЙ'});
+ selectedInventory=inventory.length-1;
+ manualChance=false;
+ renderInventory();
+ update();
+ toast('Предмет добавлен');
+});
+
+// Вращение колеса
+$('spin').addEventListener('click',()=>{
+ if(spinning)return;
 
  const source=inventory[selectedInventory];
  const target=catalog[selectedCatalog];
-
  if(!source||!target)return;
 
- const totalStake=source.price+Number($('bet').value);
+ const bet=getBet();
+ const total=source.price+bet;
+ const chance=getChance();
 
- const chance=Math.max(
-  0,
-  Math.min(100,Number($('chanceSlider').value))
- );
+ if(bet>balance){
+  toast('Недостаточно баланса');
+  return;
+ }
 
+ // Вероятность результата определяется шансом
  const won=Math.random()*100<chance;
 
- wheelBusy=true;
- newUpgradeButton.disabled=true;
- newUpgradeButton.textContent='КОЛЕСО ВРАЩАЕТСЯ...';
+ spinning=true;
+ $('spin').disabled=true;
+ $('spin').textContent='КОЛЕСО ВРАЩАЕТСЯ...';
+ $('wheelStatus').textContent='УДАЧИ!';
 
  const ring=$('ring');
+
+ // Выбираем случайный сектор результата
+ let landing;
+
+ if(chance>=100){
+  landing=Math.random()*359;
+ }else if(chance<=0){
+  landing=Math.random()*359+1;
+ }else if(won){
+  landing=Math.random()*chance*3.6;
+ }else{
+  landing=chance*3.6+
+   Math.random()*(360-chance*3.6);
+ }
+
+ // Сектор под стрелкой сверху
+ const targetRotation=360-landing+360*6;
+ rotation+=targetRotation;
 
  ring.style.transition='none';
  ring.style.transform='rotate(0deg)';
 
- // Выбираем положение колеса для результата
- let landing;
-
- if(won) {
-  landing=Math.random()*Math.max(0.001,chance*3.6);
- } else {
-  landing=chance*3.6+
-   Math.random()*Math.max(0.001,360-chance*3.6);
- }
-
- const finalAngle=360-landing+360*6;
-
  requestAnimationFrame(()=>{
   requestAnimationFrame(()=>{
-   ring.style.transition=
-    'transform 4.5s cubic-bezier(.12,.75,.12,1)';
-
-   ring.style.transform=
-    `rotate(${finalAngle}deg)`;
+   ring.style.transition='transform 4.5s cubic-bezier(.12,.75,.12,1)';
+   ring.style.transform=`rotate(${rotation}deg)`;
   });
  });
 
  setTimeout(()=>{
-  wheelBusy=false;
+  // Списываем поставленный демо-баланс
+  balance=Math.max(0,balance-bet);
 
-  newUpgradeButton.disabled=false;
-  newUpgradeButton.textContent='КРУТИТЬ КОЛЕСО';
+  // Удаляем использованный предмет
+  inventory.splice(selectedInventory,1);
 
-  if(won) {
-   showToast(
-    'ЗАШЛО! Ты выиграл: '+target.name+
-    ' за '+money(target.price)
-   );
-
+  if(won){
    inventory.push({
     name:target.name,
     price:target.price,
@@ -286,18 +579,60 @@ newUpgradeButton.addEventListener('click',()=>{
     tag:'ВЫИГРЫШ'
    });
 
-   selectedInventory=inventory.length-1;
-
-   renderInventory();
-  } else {
-   showToast('НЕ ЗАШЛО! Попробуй ещё раз.');
+   toast('ЗАШЛО! Ты получил '+target.name+' за '+money(target.price));
+   $('wheelStatus').textContent='ПОБЕДА!';
+  }else{
+   toast('НЕ ЗАШЛО! Предмет потерян.');
+   $('wheelStatus').textContent='НЕУДАЧА';
   }
 
-  updateUpgrade();
+  selectedInventory=-1;
+  manualChance=false;
+  spinning=false;
+
+  $('balanceDisplay').textContent=money(balance);
+  $('bet').max=balance;
+  $('bet').value=0;
+  $('betMax').textContent=money(balance);
+
+  $('spin').textContent='КРУТИТЬ КОЛЕСО';
+
+  renderInventory();
+  renderCatalog();
+  update();
 
  },4700);
 });
 
-// Первоначальная настройка
-updateBetLimit();
-updateUpgrade();
+// Сброс демо
+$('reset').addEventListener('click',()=>{
+ if(spinning)return;
+
+ balance=0;
+ selectedInventory=-1;
+ selectedCatalog=-1;
+ manualChance=false;
+ $('bet').value=0;
+ $('wheelStatus').textContent='ОЖИДАНИЕ';
+ $('ring').style.transition='none';
+ $('ring').style.transform='rotate(0deg)';
+ rotation=0;
+
+ updateBalance();
+ renderInventory();
+ renderCatalog();
+ update();
+
+ toast('Демо-интерфейс сброшен');
+});
+
+// Первый запуск
+$('balanceDisplay').textContent=money(balance);
+$('bet').max=balance;
+$('betMax').textContent=money(balance);
+renderInventory();
+renderCatalog();
+update();
+</script>
+</body>
+</html>
